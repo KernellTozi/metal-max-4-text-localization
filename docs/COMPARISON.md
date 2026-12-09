@@ -45,8 +45,8 @@ Running the leftover check (`tools/08_residuos_traducao.py`) on our own release 
 
 | Class | Entries | Main sources |
 |---|---:|---|
-| Visible | 3,859 manual boxes + ~1,750 game entries | electronic manual (not translated); executable strings still referenced by code (242, ~70 of them debug-only); staff credits (580, still in Japanese); DLC list (504); NPC name table (35 names → 223 dialogue entries); titles (166); name-entry keyboard tabs (10); two system lines |
+| Visible | 3,859 manual boxes + ~1,700 game entries | electronic manual (not translated); executable strings still referenced by code (~160 used in normal play, plus ~140 debug-only); staff credits (580, still in Japanese); DLC list (504); NPC name table (35 names → 223 dialogue entries); titles (166); name-entry keyboard tabs (10); two system lines |
 | Probably visible | 542 | `skill_table.nam` (skill names with levels) |
 | Internal | 4,761 | test files, dummy/spare/debug entries, dev lists, script literals |
 
-539 more Japanese strings remain in our executable with no code reference: copies left behind when strings were moved. They are harmless.
+About 540 more Japanese strings remain in our executable with no code reference: copies left behind when strings were moved. They are harmless.

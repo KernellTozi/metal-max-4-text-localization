@@ -43,7 +43,7 @@ Displayed text in the original, by volume (characters, control codes removed):
 | 1 | Dialogue (`.msg`) | 26,679 | 366 files. Biggest job by far. |
 | 1 | Name lists and system messages (`.nam`) | 15,735 | Items, enemies, skills, battle, system, guide, Wanted, maps, titles. |
 | 1 | Descriptions (`.set`) | 2,736 | Item and skill descriptions. |
-| 1 | **Executable strings** (`.code`) | ~240 in use | Shops, bags, item commands, stats, colours, styles… Needs code patching. |
+| 1 | **Executable strings** (`.code`) | ~160 in normal play | Shops, bags, item commands, stats, colours, styles… Needs code patching. |
 | 1 | **NPC names** (`name_npc.arr`) | 40 | Speaker tags. Tiny but visible everywhere. |
 | 1 | Menu labels, speaker names | 359 + 238 | |
 | 2 | DLC catalogue and names | 1,422 + 128 | Only if you ship the DLC. |
@@ -109,7 +109,7 @@ When we ran step 6 on our own release (v1.0.8), after many months of work and pl
 | Where | What was left | Why it was missed |
 |---|---|---|
 | `name_npc.arr` | 35 of 40 NPC names → 381 speaker tags in 223 dialogue entries | The dialogue was translated, but the names come from this table through `$!?(key)` |
-| `.code` (executable) | ~170 strings still in use: shop names, bags, item commands, stat labels, tank names, paint colours, styles, difficulty names | They are not in any data file |
+| `.code` (executable) | ~160 strings still in use: shop names, bags, item commands, stat labels, tank names, paint colours, styles, difficulty names | They are not in any data file |
 | `sysword_toorina*.nam` | 166 titles/nicknames | Small file, easy to overlook |
 | `menu.text.txt` | Name-entry keyboard tabs | Look like single characters |
 | `.msg` | Two system lines (tank magazine, dog returning home) | Inside `COMMON.msg`, among thousands of lines |
