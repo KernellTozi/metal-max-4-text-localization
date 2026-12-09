@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 616" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<rect width="900" height="616" fill="#ffffff"/>
+<text x="20" y="28" font-size="17" font-weight="600" fill="#1f2328">Same comparison in bytes (UTF-8): what the files must hold</text>
+<rect x="20" y="42" width="12" height="12" fill="#3b6fb6"/><text x="38" y="52" fill="#1f2328">Japanese (bytes)</text>
+<rect x="210" y="42" width="12" height="12" fill="#e08a2e"/><text x="228" y="52" fill="#1f2328">PT-BR V1.0.8 (bytes)</text>
+<text x="292" y="93.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Dialogue (.msg)</text>
+<rect x="300" y="74" width="510.0" height="13" fill="#3b6fb6"/>
+<text x="815.0" y="84" fill="#57606a">1,996,783</text>
+<rect x="300" y="90" width="442.1" height="13" fill="#e08a2e"/>
+<text x="747.1" y="100" fill="#57606a">1,730,907</text>
+<text x="292" y="139.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Name lists and system messages (.nam)</text>
+<rect x="300" y="120" width="132.2" height="13" fill="#3b6fb6"/>
+<text x="437.2" y="130" fill="#57606a">517,491</text>
+<rect x="300" y="136" width="108.8" height="13" fill="#e08a2e"/>
+<text x="413.8" y="146" fill="#57606a">426,075</text>
+<text x="292" y="185.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Descriptions (.set)</text>
+<rect x="300" y="166" width="79.0" height="13" fill="#3b6fb6"/>
+<text x="384.0" y="176" fill="#57606a">309,403</text>
+<rect x="300" y="182" width="57.2" height="13" fill="#e08a2e"/>
+<text x="362.2" y="192" fill="#57606a">223,956</text>
+<text x="292" y="231.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Electronic manual</text>
+<rect x="300" y="212" width="33.9" height="13" fill="#3b6fb6"/>
+<text x="338.9" y="222" fill="#57606a">132,783</text>
+<rect x="300" y="228" width="33.9" height="13" fill="#e08a2e"/>
+<text x="338.9" y="238" fill="#57606a">132,783</text>
+<text x="292" y="277.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">DLC catalog</text>
+<rect x="300" y="258" width="8.3" height="13" fill="#3b6fb6"/>
+<text x="313.3" y="268" fill="#57606a">32,684</text>
+<rect x="300" y="274" width="7.2" height="13" fill="#e08a2e"/>
+<text x="312.2" y="284" fill="#57606a">28,142</text>
+<text x="292" y="323.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Staff credits</text>
+<rect x="300" y="304" width="3.2" height="13" fill="#3b6fb6"/>
+<text x="308.2" y="314" fill="#57606a">12,453</text>
+<rect x="300" y="320" width="3.2" height="13" fill="#e08a2e"/>
+<text x="308.2" y="330" fill="#57606a">12,453</text>
+<text x="292" y="369.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Menu labels</text>
+<rect x="300" y="350" width="1.2" height="13" fill="#3b6fb6"/>
+<text x="306.2" y="360" fill="#57606a">4,870</text>
+<rect x="300" y="366" width="1.0" height="13" fill="#e08a2e"/>
+<text x="305.8" y="376" fill="#57606a">3,097</text>
+<text x="292" y="415.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">Speaker names</text>
+<rect x="300" y="396" width="1.1" height="13" fill="#3b6fb6"/>
+<text x="306.1" y="406" fill="#57606a">4,128</text>
+<rect x="300" y="412" width="1.0" height="13" fill="#e08a2e"/>
+<text x="305.8" y="422" fill="#57606a">3,198</text>
+<text x="292" y="461.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">DLC character/vehicle names</text>
+<rect x="300" y="442" width="1.0" height="13" fill="#3b6fb6"/>
+<text x="305.4" y="452" fill="#57606a">1,749</text>
+<rect x="300" y="458" width="1.0" height="13" fill="#e08a2e"/>
+<text x="305.3" y="468" fill="#57606a">1,197</text>
+<text x="292" y="507.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">NPC names (name_npc.arr)</text>
+<rect x="300" y="488" width="1.0" height="13" fill="#3b6fb6"/>
+<text x="305.1" y="498" fill="#57606a">396</text>
+<rect x="300" y="504" width="1.0" height="13" fill="#e08a2e"/>
+<text x="305.1" y="514" fill="#57606a">374</text>
+<text x="292" y="553.0" text-anchor="end" dominant-baseline="middle" fill="#1f2328">HOME menu title</text>
+<rect x="300" y="534" width="1.0" height="13" fill="#3b6fb6"/>
+<text x="305.0" y="544" fill="#57606a">164</text>
+<rect x="300" y="550" width="1.0" height="13" fill="#e08a2e"/>
+<text x="305.1" y="560" fill="#57606a">288</text>
+<text x="20" y="604" fill="#57606a">UTF-8 bytes of displayed text.</text>
+</svg>

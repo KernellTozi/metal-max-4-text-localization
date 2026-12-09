@@ -1,0 +1,82 @@
+codigo	familia	ocorrencias	registros	categorias	exemplos
+$BN	$BN	1716	1716	tabelas_nam	xls/data/btl_act_msg.nam#7 | xls/data/btl_act_msg.nam#9 | xls/data/btl_act_msg.nam#11
+$np0	$np	1238	1205	dialogos,tabelas_nam	xls/data/guide_tokubetu.nam#38 | xls/data/guide_tokubetu.nam#39 | xls/data/sysmsg_message.nam#426
+$WP	$WP	1007	445	dialogos,tabelas_nam	xls/data/guide_tokubetu.nam#1 | xls/data/guide_tokubetu.nam#1 | xls/data/guide_tokubetu.nam#1
+$nu1	$nu	663	443	dialogos,tabelas_nam	xls/data/guide_shousai.nam#238 | xls/data/guide_shousai.nam#240 | xls/data/guide_shousai.nam#633
+@w15	@w	581	463	dialogos	xls/npc/COMMON.msg#5C59A7D9 | xls/npc/COMMON.msg#5C59A7D9 | xls/npc/COMMON.msg#5C59A7D9
+$nu2	$nu	546	388	dialogos,tabelas_nam	xls/data/guide_shousai.nam#297 | xls/data/guide_shousai.nam#639 | xls/data/guide_shousai.nam#688
+$_I	$_	529	512	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#4 | xls/data/sysmsg_message.nam#8 | xls/data/sysmsg_message.nam#16
+$WW	$WW	526	445	dialogos,tabelas_nam	xls/data/shop_rentalmenu.nam#1 | xls/data/shop_rentalmenu.nam#2 | xls/data/shop_rentalmenu.nam#3
+$!?(…)	$!?	521	315	dialogos	xls/npc/COMMON.msg#48BB68D6 | xls/npc/COMMON.msg#48BB68D6 | xls/npc/COMMON.msg#48BB68D6
+$_N	$_	486	471	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#22 | xls/data/sysmsg_message.nam#24 | xls/data/sysmsg_message.nam#25
+$_9	$_	456	312	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#474 | xls/data/sysmsg_message.nam#475 | xls/data/sysmsg_message.nam#477
+$nu4	$nu	451	365	dialogos,tabelas_nam	xls/data/guide_shousai.nam#212 | xls/data/guide_shousai.nam#602 | xls/data/guide_shousai.nam#605
+$nu7	$nu	342	233	dialogos,tabelas_nam	xls/data/guide_shousai.nam#347 | xls/data/guide_shousai.nam#348 | xls/data/guide_shousai.nam#350
+$_0	$_	342	328	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#15 | xls/data/sysmsg_message.nam#113 | xls/data/sysmsg_message.nam#145
+@w6	@w	238	50	dialogos	xls/npc/FIELD.msg#60101599 | xls/npc/FIELD.msg#60101599 | xls/npc/FIELD.msg#60101599
+$_M	$_	228	222	dialogos	xls/npc/COMMON.msg#048AD084 | xls/npc/COMMON.msg#096D8FC5 | xls/npc/COMMON.msg#0A21320E
+$nu5	$nu	219	177	dialogos	xls/npc/HANYOU.msg#EF2E5FF5 | xls/npc/C06/C06_OUTSI.msg#1CD76687 | xls/npc/C06/C06_OUTSI.msg#40FD05D2
+$_1	$_	198	196	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#220 | xls/data/sysmsg_message.nam#221 | xls/data/sysmsg_message.nam#222
+$nu6	$nu	170	116	dialogos,tabelas_nam	xls/data/guide_shousai.nam#706 | xls/data/guide_tokubetu.nam#31 | xls/npc/COMMON.msg#82A53250
+@k	@k	169	71	dialogos	xls/npc/COMMON.msg#0C3D07ED | xls/npc/COMMON.msg#37929A0C | xls/npc/COMMON.msg#37929A0C
+$WC	$WC	168	168	tabelas_nam	xls/data/sysmsg_message.nam#5 | xls/data/sysmsg_message.nam#14 | xls/data/sysmsg_message.nam#15
+@w30	@w	162	115	dialogos	xls/npc/COMMON.msg#3FD93FE8 | xls/npc/COMMON.msg#3FD93FE8 | xls/npc/COMMON.msg#3FD93FE8
+$WZ	$WZ	152	148	tabelas_nam	xls/data/sysmsg_message.nam#15 | xls/data/sysmsg_message.nam#17 | xls/data/sysmsg_message.nam#19
+$np	$np	112	110	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#133 | xls/data/sysmsg_message.nam#142 | xls/data/sysmsg_message.nam#157
+$_K	$_	110	106	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#15 | xls/data/sysmsg_message.nam#36 | xls/data/sysmsg_message.nam#37
+@w9	@w	106	76	dialogos	xls/npc/HANYOU.msg#E7A9E2EA | xls/npc/HANYOU.msg#E7A9E2EA | xls/npc/ITEM_use.msg#E3C3DDFD
+$_2	$_	84	83	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#230 | xls/data/sysmsg_message.nam#232 | xls/data/sysmsg_message.nam#413
+@w10	@w	82	63	dialogos,tabelas_nam	xls/data/guide_tokubetu.nam#39 | xls/npc/COMMON.msg#A9C89FF5 | xls/npc/COMMON.msg#A9C89FF5
+$nu3	$nu	74	53	dialogos,tabelas_nam	xls/data/guide_shousai.nam#291 | xls/data/guide_shousai.nam#687 | xls/npc/FIELD.msg#A419EC8E
+@w5	@w	72	15	dialogos	xls/npc/D08/D08_BENET.msg#C50D3CCA | xls/npc/D08/D08_BENET.msg#C50D3CCA | xls/npc/D08/D08_BENET.msg#C50D3CCA
+$!!(…)	$!!	71	71	dialogos	xls/npc/COMMON.msg#48BB68D6 | xls/npc/C09/C09_INN1F.msg#3BA4D1AA | xls/npc/C09/C09_INN1F.msg#C14B3920
+$nu	$nu	69	66	dialogos,tabelas_nam	xls/data/guide_tokubetu.nam#32 | xls/npc/COMMON.msg#5BF58414 | xls/npc/FIELD.msg#AC33A64F
+$WQ	$WQ	65	62	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#17 | xls/data/sysmsg_message.nam#19 | xls/data/sysmsg_message.nam#20
+$?s(…)	$?s	62	62	dialogos	xls/npc/COMMON.msg#74E5BBD0 | xls/npc/C09/C09_OUT01.msg#710C5197 | xls/npc/C09/C09_OUT01.msg#B9D5DB9F
+$nu0	$nu	50	48	dialogos	xls/npc/FIELD.msg#2BDCFFEC | xls/npc/FIELD.msg#9B3D9724 | xls/npc/HANYOU.msg#8B429AF1
+$WSB(…)	$WSB	55	49	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#15 | xls/data/sysmsg_message.nam#201 | xls/data/sysmsg_message.nam#214
+$_4	$_	37	37	dialogos	xls/npc/COMMON.msg#067F7BA5 | xls/npc/COMMON.msg#3324DD3E | xls/npc/COMMON.msg#3D18E0CF
+$nt0	$nt	37	37	dialogos	xls/npc/COMMON.msg#19E8678C | xls/npc/COMMON.msg#61600410 | xls/npc/COMMON.msg#7ADD8AA8
+$_3	$_	36	36	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#230 | xls/data/sysmsg_message.nam#232 | xls/data/sysmsg_message.nam#419
+@w60	@w	35	30	dialogos	xls/npc/COMMON.msg#1BAED9D5 | xls/npc/COMMON.msg#9C90E074 | xls/npc/FIELD.msg#04A4EF67
+@w3	@w	34	8	dialogos	xls/npc/D03/D03_INNUG.msg#6844103C | xls/npc/D03/D03_INNUG.msg#6844103C | xls/npc/T01/T01_INN1F.msg#5029C5C0
+$BI	$BI	30	30	tabelas_nam	xls/data/btl_act_msg.nam#46 | xls/data/btl_act_msg.nam#130 | xls/data/btl_act_msg.nam#150
+$WT	$WT	30	30	tabelas_nam	xls/data/sysmsg_message.nam#24 | xls/data/sysmsg_message.nam#25 | xls/data/sysmsg_message.nam#26
+$nu8	$nu	21	20	dialogos	xls/npc/FIELD.msg#05BEBAAA | xls/npc/FIELD.msg#1CA58BEB | xls/npc/FIELD.msg#28582B82
+%d	%d	20	18	executavel	exefs/.code#0x040CE4 | exefs/.code#0x040CF8 | exefs/.code#0x0FD524
+$BD	$BD	20	20	tabelas_nam	xls/data/btl_message.nam#30 | xls/data/btl_message.nam#31 | xls/data/btl_message.nam#32
+%s	%s	16	16	executavel	exefs/.code#0x003900 | exefs/.code#0x031C0C | exefs/.code#0x040CE4
+$WS	$WS	14	14	dialogos	xls/npc/T00/T00_TEST01.msg#2692EEBA | xls/npc/T00/T00_TEST01.msg#38E41BE2 | xls/npc/T00/T00_TEST01.msg#A1ED4A58
+@w20	@w	12	9	dialogos	xls/npc/FIELD.msg#AC33A64F | xls/npc/C09/C09_INN1F.msg#EB621159 | xls/npc/C18/C18_CHIKA.msg#A4DCADB1
+$_5	$_	11	11	dialogos	xls/npc/COMMON.msg#3324DD3E | xls/npc/COMMON.msg#60BD1C41 | xls/npc/COMMON.msg#981BEE06
+$nt	$nt	8	8	dialogos,tabelas_nam	xls/data/guide_tokubetu.nam#38 | xls/npc/COMMON.msg#5BF58414 | xls/npc/D12/D12_INB02.msg#BB54BDF1
+$WO	$WO	8	8	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#20 | xls/data/sysmsg_message.nam#267 | xls/data/sysmsg_message.nam#287
+$_6	$_	7	7	dialogos	xls/npc/COMMON.msg#067F7BA5 | xls/npc/COMMON.msg#484EFB6E | xls/npc/COMMON.msg#4F233F77
+$ng41	$ng	6	6	dialogos	xls/npc/FIELD.msg#3805D552 | xls/npc/FIELD.msg#5DAB7A61 | xls/npc/FIELD.msg#A686F8DC
+$nu10	$nu	6	5	dialogos	xls/npc/FIELD.msg#BF94A2CF | xls/npc/FIELD.msg#BF94A2CF | xls/npc/H01/H01_SBOUT.msg#46B3F4EB
+$ng49	$ng	6	6	dialogos	xls/npc/D14/D14_INN01.msg#668E8853 | xls/npc/D14/D14_INN01.msg#9DA30AEE | xls/npc/D14/D14_INN01.msg#AF95686C
+$WSA(…)	$WSA	10	10	dialogos	xls/npc/T00/T00_TEST02.msg#035024C4 | xls/npc/T00/T00_TEST03.msg#035024C4 | xls/npc/T00/T00_TEST04.msg#035024C4
+%%	%	4	2	executavel	exefs/.code#0x0FD524 | exefs/.code#0x0FD524 | exefs/.code#0x0FD964
+@w18	@w	4	4	dialogos	xls/npc/D18/D18_ROUY1.msg#9879A924 | xls/npc/D18/D18_UGSK1.msg#6EDE6613 | xls/npc/H30/H30_NOAIN.msg#9F8F691E
+$?m(…)	$?m	4	4	dialogos	xls/npc/H03/H03_INN1F.msg#340B00D2 | xls/npc/H03/H03_INN1F.msg#4461F45D | xls/npc/H18/H18_SYUKU.msg#051B1960
+$ng5	$ng	4	4	dialogos	xls/npc/T06/T06_OUTSI.msg#CF35D167 | xls/npc/T06/T06_OUTSI.msg#D5AA3448 | xls/npc/T06/T06_OUTSI.msg#D62EE026
+$_8	$_	3	3	dialogos,tabelas_nam	xls/data/sysmsg_message.nam#475 | xls/npc/H20/H20_INNSI.msg#0B5A2F4C | xls/npc/H20/H20_INNSI.msg#E8AEF687
+$_MG	$_	3	3	dialogos	xls/npc/MuryouShuuriYa.msg#71D9B86B | xls/npc/C09/C09_INN1F.msg#442721DE | xls/npc/C09/C09_INNB1.msg#AA6269B6
+@w45	@w	3	3	dialogos	xls/npc/D14/D14_INN01.msg#91860993 | xls/npc/T03/T03_INDA1.msg#E7EEF3F8 | xls/npc/D14/D14_INN01.msg#91860993
+$np1	$np	3	3	dialogos	xls/npc/H07/H07_OUTSI.msg#05EACE74 | xls/npc/H07/H07_OUTSI.msg#0FBE6584 | xls/npc/H15/H15_OUTSI.msg#6B78A38E
+$np2	$np	3	3	dialogos	xls/npc/H07/H07_OUTSI.msg#16A554C5 | xls/npc/H07/H07_OUTSI.msg#1CF1FF35 | xls/npc/H15/H15_OUTSI.msg#726392CF
+$np3	$np	3	3	dialogos	xls/npc/H07/H07_OUTSI.msg#3D880706 | xls/npc/H07/H07_OUTSI.msg#9B69E3FA | xls/npc/H15/H15_OUTSI.msg#594EC10C
+$WSB1(…)	$WSB	4	4	tabelas_nam	xls/data/sysmsg_message.nam#430 | xls/data/sysmsg_message.nam#500
+$_0G	$_	2	2	dialogos	xls/npc/COMMON.msg#5B333FF6 | xls/npc/COMMON.msg#97483806
+$_7	$_	2	2	dialogos	xls/npc/ITEM_use.msg#389F4BBE | xls/npc/H20/H20_INNSI.msg#DB5AFE32
+$nu9	$nu	2	2	dialogos	xls/npc/H01/H01_SBOUT.msg#5E6AAF9D | xls/npc/H01/H01_SBOUT.msg#5FA8C5AA
+$ng40	$ng	2	2	dialogos	xls/npc/T01/T01_INN1F.msg#0D2F257B | xls/npc/T01/T01_INN1F.msg#926E62C2
+$nu4vs	$nu	2	2	dialogos	xls/npc/T03/T03_MAN03.msg#8707B505 | xls/npc/T03/T03_MAN04.msg#C842D1DF
+@kgsup	@kgsup	2	2	manual_eletronico	Manual.bcma#JPN_ja_large.arc/blyt/Page_020_large_0.bclyt#TextBox_23 | Manual.bcma#JPN_ja_small.arc/blyt/Page_020_small_0.bclyt#TextBox_17
+$_1t	$_	1	1	tabelas_nam	xls/data/sysmsg_message.nam#462
+$WSA1(…)	$WSA	1	1	tabelas_nam	xls/data/sysmsg_message.nam#540
+$_2G	$_	1	1	dialogos	xls/npc/COMMON.msg#60A31631
+@w150	@w	1	1	dialogos	xls/npc/COMMON.msg#AEA682F6
+$ng43	$ng	1	1	dialogos	xls/npc/D08/D08_BENET.msg#83003163
+@w120	@w	1	1	dialogos	xls/npc/H07/H07_OUTSI.msg#4BC2E9C9
+$WV1002	$WV	1	1	dialogos	xls/npc/T00/T00_TEST04.msg#778B5414

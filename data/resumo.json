@@ -1,0 +1,93 @@
+{
+ "arquivos_lidos": 9407,
+ "registros": 64217,
+ "por_categoria": {
+  "creditos": {
+   "arquivos": 1,
+   "registros": 617,
+   "caracteres_jp": 4040
+  },
+  "descricoes_set": {
+   "arquivos": 2,
+   "registros": 2737,
+   "caracteres_jp": 103076
+  },
+  "dialogos": {
+   "arquivos": 366,
+   "registros": 28741,
+   "caracteres_jp": 696993
+  },
+  "dlc_catalogo": {
+   "arquivos": 1,
+   "registros": 1422,
+   "caracteres_jp": 10268
+  },
+  "dlc_nomes": {
+   "arquivos": 67,
+   "registros": 128,
+   "caracteres_jp": 570
+  },
+  "executavel": {
+   "arquivos": 2,
+   "registros": 2416,
+   "caracteres_jp": 11702
+  },
+  "listas_internas": {
+   "arquivos": 7,
+   "registros": 1408,
+   "caracteres_jp": 15627
+  },
+  "manual_eletronico": {
+   "arquivos": 1,
+   "registros": 4128,
+   "caracteres_jp": 42886
+  },
+  "menu_interface": {
+   "arquivos": 1,
+   "registros": 360,
+   "caracteres_jp": 1557
+  },
+  "nomes_falantes": {
+   "arquivos": 366,
+   "registros": 617,
+   "caracteres_jp": 1461
+  },
+  "nomes_npc": {
+   "arquivos": 1,
+   "registros": 40,
+   "caracteres_jp": 132
+  },
+  "scripts_nut": {
+   "arquivos": 405,
+   "registros": 2797,
+   "caracteres_jp": 27021
+  },
+  "smdh_titulo": {
+   "arquivos": 2,
+   "registros": 12,
+   "caracteres_jp": 64
+  },
+  "tabelas_nam": {
+   "arquivos": 40,
+   "registros": 18738,
+   "caracteres_jp": 167707
+  },
+  "varredura_candidatos": {
+   "arquivos": 10,
+   "registros": 56,
+   "caracteres_jp": 198
+  }
+ },
+ "rotulos_de_script": 27738,
+ "mudancas_1_1": {
+  "novo": 1,
+  "alterado": 12
+ },
+ "falhas_de_leitor": [],
+ "cobertura": {
+  "arquivos_com_japones": 5834,
+  "jp_varredura": 1080826,
+  "jp_exportado": 1083302,
+  "arquivos_com_menos_exportado_que_achado": []
+ }
+}

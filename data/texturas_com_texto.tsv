@@ -1,0 +1,159 @@
+arquivo	textura	conteiner	classe	observacao	telas_do_menu
+EVENT/EVE11.bcmdl	OP_logo01	CGFX/TXOB	jp_confirmado	logotipo da abertura (CGFX)	
+EVENT/EVE11.bcmdl	OP_logo02	CGFX/TXOB	jp_confirmado	par do OP_logo01	
+OBJ/OBJ123.bcmdl	IN21_konA01	CGFX/TXOB	jp_confirmado	traduzido no lote08: GARRA	
+battle/BGB058.bcmdl	BG58bod01	CGFX/TXOB	jp_confirmado	traduzido no lote08: FECHADO	
+battle/tex/efg049_1.bctex	efg049_1	CGFX/TXOB	jp_confirmado	traduzido no lote08: QUENTE	
+battle/tex/efg084_1.bctex	efg084_1	CGFX/TXOB	jp_confirmado	traduzido no lote08: Sem munição	
+battle/tex/efg085_1.bctex	efg085_1	CGFX/TXOB	jp_confirmado	traduzido no lote08: Vazio!	
+battle/tex/efh074_1.bctex	efh074_1	CGFX/TXOB	jp_confirmado	traduzido no lote08: ALERTA	
+battle/tex/efh092_1.bctex	efh092_1	CGFX/TXOB	jp_confirmado	traduzido no lote08: Alguém me chamou!	
+battle/tex/efh092_2.bctex	efh092_2	CGFX/TXOB	jp_confirmado	traduzido no lote08: Alguém me chamou!	
+map/tex/pack#1346	V05hanabi10	CGFX/TXOB	jp_confirmado	traduzido no lote08: ANSHU	
+map/tex/pack#1572	V05hanabi07	CGFX/TXOB	jp_confirmado	traduzido no lote08: SC	
+map/tex/pack#2096	D14newobj01	CGFX/TXOB	jp_confirmado	traduzido no lote08: HOMENS / MULHERES	
+map/tex/pack#2418	H24kanban01	CGFX/TXOB	jp_confirmado	neon … + MUTEKI: mantido (nome ja em letras latinas)	
+map/tex/pack#2855	V05hanabi09	CGFX/TXOB	jp_confirmado	traduzido no lote08: PE	
+map/tex/pack#2995	T01kanban01	CGFX/TXOB	jp_confirmado	placa em cenario	
+map/tex/pack#3522	H24f02poster01	CGFX/TXOB	jp_confirmado	cartaz em cenario	
+map/tex/pack#4062	V05hanabi11	CGFX/TXOB	jp_confirmado	traduzido no lote08: VOLTE!	
+map/tex/pack#4296	V05hanabi06	CGFX/TXOB	jp_confirmado	traduzido no lote08: DE	
+map/tex/pack#5573	V05hanabi08	CGFX/TXOB	jp_confirmado	traduzido no lote08: UL	
+map/tex/pack#5811	D14a01kan01	CGFX/TXOB	jp_confirmado	traduzido no lote08: KONRINZAI	
+map/tex/pack#6267	V02f01on03	CGFX/TXOB	jp_confirmado	traduzido no lote08: HOMENS / MULHERES	
+menu/icon008.tex	icon008.tex	F3XT	jp_confirmado	botoes	D_dlc
+menu/icon011.tex	icon011.tex	F3XT	jp_confirmado	menu principal	U_tank_command U_tank_tuyosa U_tuyosa U_tuyosa_command mainmenu2x3 mainmenu2x4 mainmenu3x4 mainmenu_tate mainmenu_yoko
+menu/icon012.tex	icon012.tex	F3XT	jp_confirmado	menu	btl_hyozi_test btl_main btl_sonota
+menu/icon029.tex	icon029.tex	F3XT	jp_confirmado	resolvido por ampliacao	kan
+menu/icon030.tex	icon030.tex	F3XT	jp_confirmado	botao	voice_line
+menu/icon055.tex	icon055.tex	F3XT	jp_confirmado		U_tokugi U_tokugi_main
+menu/icon056.tex	icon056.tex	F3XT	jp_confirmado		U_tokugi U_tokugi_main
+menu/icon078.tex	icon078.tex	F3XT	jp_confirmado	classes	D_hito_bogu_soubi D_hito_buki_soubi D_hito_soubi_top D_tokugi1 D_tokugi2
+menu/icon098.tex	icon098.tex	F3XT	jp_confirmado	logotipo do titulo	titleU
+menu/icon099.tex	icon099.tex	F3XT	jp_confirmado	imagem de tutorial/manual	
+menu/icon111.tex	icon111.tex	F3XT	jp_confirmado	resolvido por ampliacao	D_dogu_buki_equip D_hito_buki_soubi D_hito_soubi_top D_tank_soubi dogu_buki_equip_line
+menu/icon113.tex	icon113.tex	F3XT	jp_confirmado	etiquetas	D_tokugi1 D_tokugi2 D_tokugi_sel U_tokugi U_tokugi_main btl_buki_line btl_hito_weapon btl_hyozi_test btl_main btl_tank_weapon btl_top tokugi2_line tokugi_line
+menu/icon116.tex	icon116.tex	F3XT	jp_confirmado		D_tank_status
+menu/icon117.tex	icon117.tex	F3XT	jp_confirmado		D_hito_bogu_soubi D_hito_buki_soubi D_hito_soubi_top U_hito_shop1
+menu/icon118.tex	icon118.tex	F3XT	jp_confirmado		D_dogu_buki_equip D_dogu_cu_equip D_tank_soubi D_tank_status dogu_buki_equip_line dogu_cu_equip_line tank_status_line
+menu/icon121.tex	icon121.tex	F3XT	jp_confirmado	painel de status	U_1 U_2 U_3 U_tuyosa
+menu/icon122.tex	icon122.tex	F3XT	jp_confirmado	painel de status (cao)	
+menu/icon124.tex	icon124.tex	F3XT	jp_confirmado		U_tank_tuyosa U_tank_tuyosa_bonus
+menu/icon125.tex	icon125.tex	F3XT	jp_confirmado		U_tank_tuyosa
+menu/icon126.tex	icon126.tex	F3XT	jp_confirmado		
+menu/icon127.tex	icon127.tex	F3XT	jp_confirmado		U_tank_tuyosa
+menu/icon133.tex	icon133.tex	F3XT	jp_confirmado		
+menu/icon143.tex	icon143.tex	F3XT	jp_confirmado	resolvido por ampliacao	D_dogu_buki_equip D_dogu_cu_equip D_hito_bogu_soubi D_hito_buki_soubi D_hito_soubi_top D_tank_soubi
+menu/icon147.tex	icon147.tex	F3XT	jp_confirmado		U_btl_member2 U_btl_member_status
+menu/icon148.tex	icon148.tex	F3XT	jp_confirmado		
+menu/icon152.tex	icon152.tex	F3XT	jp_confirmado	resolvido por ampliacao	D_tank_status
+menu/icon153.tex	icon153.tex	F3XT	jp_confirmado	pequeno	D_hito_bogu_soubi
+menu/icon157.tex	icon157.tex	F3XT	jp_confirmado	pequeno	D_hito_soubi_top
+menu/icon165.tex	icon165.tex	F3XT	jp_confirmado	painel de evento	computer_Elevator computer_Laser computer_Power computer_Pyramid
+menu/icon166.tex	icon166.tex	F3XT	jp_confirmado	painel de evento	computer_Security
+menu/icon167.tex	icon167.tex	F3XT	jp_confirmado	painel de evento	computer_bridge
+menu/icon168.tex	icon168.tex	F3XT	jp_confirmado	painel de evento	computer_lift
+menu/icon173.tex	icon173.tex	F3XT	jp_confirmado	carimbo	U_senseki2
+menu/icon176.tex	icon176.tex	F3XT	jp_confirmado	aviso legal inicial	
+menu/icon184.tex	icon184.tex	F3XT	jp_confirmado		U_hontai
+menu/icon188.tex	icon188.tex	F3XT	jp_confirmado		U_hontai
+menu/icon190.tex	icon190.tex	F3XT	jp_confirmado		U_hontai
+menu/icon193.tex	icon193.tex	F3XT	jp_confirmado		computer_camera
+menu/icon196.tex	icon196.tex	F3XT	jp_confirmado	botao	U_boken_window2
+menu/icon197.tex	icon197.tex	F3XT	jp_confirmado	botao	D_dlc
+menu/icon198.tex	icon198.tex	F3XT	jp_confirmado	botao (loja DLC?)	D_dlc
+menu/icon202.tex	icon202.tex	F3XT	jp_confirmado		btl_hyozi_test btl_scouter
+menu/icon206.tex	icon206.tex	F3XT	jp_confirmado		btl_hyozi_test btl_sphere
+menu/icon209.tex	icon209.tex	F3XT	jp_confirmado	botao	D_cha_ana_kaizo1 D_cha_pattern_kaizo D_chassis_top D_help_window D_hito_bogu_soubi D_hito_buki_soubi D_hito_dogu D_hito_soubi_top D_kaizo D_shop D_shop_sample D_tank_dogu D_tank_soubi D_tank_status D_tokugi1 D_tokugi2 D_trunk D_uchudoll
+menu/icon210.tex	icon210.tex	F3XT	jp_confirmado	botao	D_emono_nioi D_hito_dogu D_tank_dogu D_trunk D_yakitori
+menu/icon211.tex	icon211.tex	F3XT	jp_confirmado	botao	D_tank_status
+menu/icon212.tex	icon212.tex	F3XT	jp_confirmado	botao	D_tank_dogu
+menu/icon213.tex	icon213.tex	F3XT	jp_confirmado	botao	D_emono_nioi D_hito_dogu D_tank_dogu D_trunk
+menu/icon214.tex	icon214.tex	F3XT	jp_confirmado	botao	noriori
+menu/icon215.tex	icon215.tex	F3XT	jp_confirmado	botao	
+menu/icon216.tex	icon216.tex	F3XT	jp_confirmado	botao	U_tuyosa
+menu/icon219.tex	icon219.tex	F3XT	jp_confirmado	botao	U_kuruma_shop1
+menu/icon220.tex	icon220.tex	F3XT	jp_confirmado	botao	U_hito_shop1
+menu/icon231.tex	icon231.tex	F3XT	jp_confirmado		D_dlc U_dlc U_line
+menu/icon232.tex	icon232.tex	F3XT	jp_confirmado	botao	D_tokugi1
+menu/icon233.tex	icon233.tex	F3XT	jp_confirmado	botao	D1
+menu/icon234.tex	icon234.tex	F3XT	jp_confirmado	botao	D1 computer_camera
+menu/icon235.tex	icon235.tex	F3XT	jp_confirmado	botao	D1
+menu/icon237.tex	icon237.tex	F3XT	jp_confirmado	botao	
+menu/icon261.tex	icon261.tex	F3XT	jp_confirmado	resolvido por ampliacao	move_menu_config2
+menu/icon268.tex	icon268.tex	F3XT	jp_confirmado	painel de evento	computer_Elevator
+menu/icon273.tex	icon273.tex	F3XT	jp_confirmado	painel de evento	computer_Pyramid
+menu/icon275.tex	icon275.tex	F3XT	jp_confirmado	painel de evento	computer_Laser
+menu/icon284.tex	icon284.tex	F3XT	jp_confirmado		
+menu/icon299.tex	icon299.tex	F3XT	jp_confirmado		gakiha_sisu
+menu/icon601.tex	icon601.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon602.tex	icon602.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon603.tex	icon603.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon604.tex	icon604.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon605.tex	icon605.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon606.tex	icon606.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon607.tex	icon607.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon608.tex	icon608.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon609.tex	icon609.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon611.tex	icon611.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon612.tex	icon612.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon613.tex	icon613.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+menu/icon614.tex	icon614.tex	F3XT	jp_confirmado	mapas de cidades; icon610 sem rotulo visivel	
+battle/BGB012.bcmdl	BG12builB02	CGFX/TXOB	decorativo	jornal com linhas ilegiveis; nao traduzir	
+font_dmenu.bcfnt		BCFNT	fonte	glyph sheet; not extracted	
+font_main.bcfnt		BCFNT	fonte	glyph sheet; not extracted	
+font_main14.bcfnt		BCFNT	fonte	glyph sheet; not extracted	
+font_wtd.bcfnt		BCFNT	fonte	glyph sheet; not extracted	
+map/tex/pack#2959	akikan	CGFX/TXOB	decorativo	latas (akikan) com rótulos borrados; ampliada 4x em 04/12: nenhuma letra legível; não traduzir	
+map/tex/pack#3537	V04jihanki02	CGFX/TXOB	decorativo	faixa com texto borrado ilegivel; nao traduzir	
+menu/icon002.tex	icon002.tex	F3XT	outro_idioma	moeda	
+menu/icon004.tex	icon004.tex	F3XT	outro_idioma		map map_btn_parts
+menu/icon005.tex	icon005.tex	F3XT	outro_idioma		map map_btn_parts
+menu/icon007.tex	icon007.tex	F3XT	outro_idioma	copyright	
+menu/icon009.tex	icon009.tex	F3XT	outro_idioma	barra de dinheiro	
+menu/icon014.tex	icon014.tex	F3XT	outro_idioma		
+menu/icon016.tex	icon016.tex	F3XT	outro_idioma		D_yakitori_radar
+menu/icon017.tex	icon017.tex	F3XT	outro_idioma	logotipo	
+menu/icon026.tex	icon026.tex	F3XT	outro_idioma	logotipo	
+menu/icon027.tex	icon027.tex	F3XT	outro_idioma	logotipo	
+menu/icon028.tex	icon028.tex	F3XT	outro_idioma	botao	
+menu/icon052.tex	icon052.tex	F3XT	outro_idioma		U_tokugi U_tokugi_main
+menu/icon069.tex	icon069.tex	F3XT	outro_idioma	botao	
+menu/icon070.tex	icon070.tex	F3XT	outro_idioma	botao	
+menu/icon073.tex	icon073.tex	F3XT	outro_idioma		U_boken_window2 U_boken_window3
+menu/icon094.tex	icon094.tex	F3XT	outro_idioma		sensor
+menu/icon095.tex	icon095.tex	F3XT	outro_idioma	tela de carregamento	nowloading
+menu/icon103.tex	icon103.tex	F3XT	outro_idioma		
+menu/icon112.tex	icon112.tex	F3XT	outro_idioma	resolvido por ampliacao	
+menu/icon114.tex	icon114.tex	F3XT	outro_idioma		
+menu/icon123.tex	icon123.tex	F3XT	outro_idioma		
+menu/icon159.tex	icon159.tex	F3XT	outro_idioma	resolvido por ampliacao	U_kuruma_list
+menu/icon164.tex	icon164.tex	F3XT	outro_idioma		computer_Door
+menu/icon174.tex	icon174.tex	F3XT	outro_idioma	bussola	D_yakitori_radar
+menu/icon177.tex	icon177.tex	F3XT	outro_idioma	logotipos	
+menu/icon178.tex	icon178.tex	F3XT	outro_idioma	logotipos	
+menu/icon195.tex	icon195.tex	F3XT	outro_idioma		
+menu/icon201.tex	icon201.tex	F3XT	outro_idioma		btl_hyozi_test btl_top
+menu/icon205.tex	icon205.tex	F3XT	outro_idioma		
+menu/icon218.tex	icon218.tex	F3XT	outro_idioma		
+menu/icon230.tex	icon230.tex	F3XT	outro_idioma		sensor
+menu/icon262.tex	icon262.tex	F3XT	outro_idioma		
+menu/icon263.tex	icon263.tex	F3XT	outro_idioma		computer_Power
+menu/icon264.tex	icon264.tex	F3XT	outro_idioma		computer_Power
+menu/icon265.tex	icon265.tex	F3XT	outro_idioma		computer_Security
+menu/icon266.tex	icon266.tex	F3XT	outro_idioma		computer_Security
+menu/icon267.tex	icon267.tex	F3XT	outro_idioma		computer_Security
+menu/icon269.tex	icon269.tex	F3XT	outro_idioma	diagrama	computer_Elevator
+menu/icon270.tex	icon270.tex	F3XT	outro_idioma		computer_Elevator computer_Laser computer_Pyramid
+menu/icon271.tex	icon271.tex	F3XT	outro_idioma		computer_Elevator computer_Laser computer_Pyramid
+menu/icon272.tex	icon272.tex	F3XT	decorativo	"diagrama com ""texto"" decorativo ilegivel; nao traduzir (02/12/2026)"	
+menu/icon274.tex	icon274.tex	F3XT	decorativo	"diagrama com ""texto"" decorativo ilegivel; nao traduzir (02/12/2026)"	
+menu/icon276.tex	icon276.tex	F3XT	outro_idioma		D_cha_ana_kaizo1 D_cha_pattern_kaizo D_rental D_tank_dogu D_tank_soubi D_tank_status U_hokyu U_kuruma_shop1 U_sample btl_tank_buki_top btl_tank_weapon hokyu_kuruma rental_line rental_main
+menu/icon282.tex	icon282.tex	F3XT	outro_idioma		computer_bridge
+menu/icon283.tex	icon283.tex	F3XT	outro_idioma		computer_bridge
+menu/icon285.tex	icon285.tex	F3XT	outro_idioma		
+menu/icon287.tex	icon287.tex	F3XT	outro_idioma		D_album
+menu/icon288.tex	icon288.tex	F3XT	outro_idioma		
+menu/var023.tex	var023.tex	F3XT	outro_idioma		
+menu/wanted_poster.bcmdl	poster_bg	CGFX/TXOB	outro_idioma	cartaz de procurado	
+sr.bcfnt		BCFNT	fonte	glyph sheet; not extracted	

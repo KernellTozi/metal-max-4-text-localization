@@ -1,0 +1,198 @@
+{
+ "dialogos": {
+  "original": {
+   "registros": 26679,
+   "caracteres": 687428,
+   "bytes_utf8": 1996783,
+   "kana_kanji": 541038
+  },
+  "traducao": {
+   "registros": 26686,
+   "caracteres": 1369498,
+   "bytes_utf8": 1730907,
+   "kana_kanji": 10650
+  }
+ },
+ "tabelas_nam": {
+  "original": {
+   "registros": 15735,
+   "caracteres": 283336,
+   "bytes_utf8": 517491,
+   "kana_kanji": 101219
+  },
+  "traducao": {
+   "registros": 16446,
+   "caracteres": 404484,
+   "bytes_utf8": 426075,
+   "kana_kanji": 4338
+  }
+ },
+ "descricoes_set": {
+  "original": {
+   "registros": 2736,
+   "caracteres": 103195,
+   "bytes_utf8": 309403,
+   "kana_kanji": 92028
+  },
+  "traducao": {
+   "registros": 2736,
+   "caracteres": 217899,
+   "bytes_utf8": 223956,
+   "kana_kanji": 40
+  }
+ },
+ "manual_eletronico": {
+  "original": {
+   "registros": 4120,
+   "caracteres": 46441,
+   "bytes_utf8": 132783,
+   "kana_kanji": 37819
+  },
+  "traducao": {
+   "registros": 4120,
+   "caracteres": 46441,
+   "bytes_utf8": 132783,
+   "kana_kanji": 37819
+  }
+ },
+ "listas_internas": {
+  "original": {
+   "registros": 1408,
+   "caracteres": 39788,
+   "bytes_utf8": 71074,
+   "kana_kanji": 10840
+  },
+  "traducao": {
+   "registros": 1408,
+   "caracteres": 39788,
+   "bytes_utf8": 71074,
+   "kana_kanji": 10840
+  }
+ },
+ "scripts_nut": {
+  "original": {
+   "registros": 2529,
+   "caracteres": 28682,
+   "bytes_utf8": 78794,
+   "kana_kanji": 22794
+  },
+  "traducao": {
+   "registros": 2527,
+   "caracteres": 28779,
+   "bytes_utf8": 78050,
+   "kana_kanji": 22397
+  }
+ },
+ "dlc_catalogo": {
+  "original": {
+   "registros": 1422,
+   "caracteres": 11388,
+   "bytes_utf8": 32684,
+   "kana_kanji": 7002
+  },
+  "traducao": {
+   "registros": 1422,
+   "caracteres": 20330,
+   "bytes_utf8": 28142,
+   "kana_kanji": 2528
+  }
+ },
+ "executavel": {
+  "original": {
+   "registros": 1208,
+   "caracteres": 6107,
+   "bytes_utf8": 17795,
+   "kana_kanji": 4981
+  },
+  "traducao": {
+   "registros": 850,
+   "caracteres": 3517,
+   "bytes_utf8": 10105,
+   "kana_kanji": 2767
+  }
+ },
+ "creditos": {
+  "original": {
+   "registros": 608,
+   "caracteres": 4367,
+   "bytes_utf8": 12453,
+   "kana_kanji": 3257
+  },
+  "traducao": {
+   "registros": 608,
+   "caracteres": 4367,
+   "bytes_utf8": 12453,
+   "kana_kanji": 3257
+  }
+ },
+ "menu_interface": {
+  "original": {
+   "registros": 359,
+   "caracteres": 1756,
+   "bytes_utf8": 4870,
+   "kana_kanji": 1350
+  },
+  "traducao": {
+   "registros": 359,
+   "caracteres": 2973,
+   "bytes_utf8": 3097,
+   "kana_kanji": 11
+  }
+ },
+ "nomes_falantes": {
+  "original": {
+   "registros": 238,
+   "caracteres": 1376,
+   "bytes_utf8": 4128,
+   "kana_kanji": 1273
+  },
+  "traducao": {
+   "registros": 238,
+   "caracteres": 3118,
+   "bytes_utf8": 3198,
+   "kana_kanji": 7
+  }
+ },
+ "dlc_nomes": {
+  "original": {
+   "registros": 128,
+   "caracteres": 599,
+   "bytes_utf8": 1749,
+   "kana_kanji": 494
+  },
+  "traducao": {
+   "registros": 128,
+   "caracteres": 1177,
+   "bytes_utf8": 1197,
+   "kana_kanji": 0
+  }
+ },
+ "nomes_npc": {
+  "original": {
+   "registros": 40,
+   "caracteres": 132,
+   "bytes_utf8": 396,
+   "kana_kanji": 122
+  },
+  "traducao": {
+   "registros": 40,
+   "caracteres": 142,
+   "bytes_utf8": 374,
+   "kana_kanji": 109
+  }
+ },
+ "smdh_titulo": {
+  "original": {
+   "registros": 6,
+   "caracteres": 100,
+   "bytes_utf8": 164,
+   "kana_kanji": 28
+  },
+  "traducao": {
+   "registros": 12,
+   "caracteres": 216,
+   "bytes_utf8": 288,
+   "kana_kanji": 30
+  }
+ }
+}

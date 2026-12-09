@@ -1,0 +1,230 @@
+{
+ "medidas": {
+  "executavel": {
+   "max_linhas_pagina": 3,
+   "max_chars_linha": 35,
+   "registros": 2416,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 3,
+   "chars_linha_moda": 1,
+   "chars_linha_p99": 23
+  },
+  "smdh_titulo": {
+   "max_linhas_pagina": 2,
+   "max_chars_linha": 21,
+   "registros": 12,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 2,
+   "chars_linha_moda": 8,
+   "chars_linha_p99": 21
+  },
+  "menu_interface": {
+   "max_linhas_pagina": 3,
+   "max_chars_linha": 21,
+   "registros": 360,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 2,
+   "chars_linha_moda": 2,
+   "chars_linha_p99": 20
+  },
+  "tabelas_nam": {
+   "max_linhas_pagina": 16,
+   "max_chars_linha": 29,
+   "registros": 18738,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 8,
+   "chars_linha_moda": 28,
+   "chars_linha_p99": 28
+  },
+  "descricoes_set": {
+   "max_linhas_pagina": 4,
+   "max_chars_linha": 23,
+   "registros": 2737,
+   "linhas_pagina_moda": 3,
+   "linhas_pagina_p99": 3,
+   "chars_linha_moda": 13,
+   "chars_linha_p99": 20
+  },
+  "nomes_npc": {
+   "max_linhas_pagina": 1,
+   "max_chars_linha": 5,
+   "registros": 40,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 1,
+   "chars_linha_moda": 3,
+   "chars_linha_p99": 5
+  },
+  "creditos": {
+   "max_linhas_pagina": 6,
+   "max_chars_linha": 24,
+   "registros": 617,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 2,
+   "chars_linha_moda": 5,
+   "chars_linha_p99": 18
+  },
+  "dialogos": {
+   "max_linhas_pagina": 20,
+   "max_chars_linha": 47,
+   "registros": 28741,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 3,
+   "chars_linha_moda": 0,
+   "chars_linha_p99": 17
+  },
+  "nomes_falantes": {
+   "max_linhas_pagina": 1,
+   "max_chars_linha": 10,
+   "registros": 617,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 1,
+   "chars_linha_moda": 0,
+   "chars_linha_p99": 10
+  },
+  "manual_eletronico": {
+   "max_linhas_pagina": 3,
+   "max_chars_linha": 37,
+   "registros": 4128,
+   "linhas_pagina_moda": 2,
+   "linhas_pagina_p99": 2,
+   "chars_linha_moda": 0,
+   "chars_linha_p99": 22
+  },
+  "dlc_catalogo": {
+   "max_linhas_pagina": 1,
+   "max_chars_linha": 16,
+   "registros": 1422,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 1,
+   "chars_linha_moda": 7,
+   "chars_linha_p99": 13
+  },
+  "dlc_nomes": {
+   "max_linhas_pagina": 1,
+   "max_chars_linha": 9,
+   "registros": 128,
+   "linhas_pagina_moda": 1,
+   "linhas_pagina_p99": 1,
+   "chars_linha_moda": 6,
+   "chars_linha_p99": 9
+  }
+ },
+ "familias": [
+  [
+   "$nu",
+   2615
+  ],
+  [
+   "$_",
+   2536
+  ],
+  [
+   "$BN",
+   1716
+  ],
+  [
+   "$np",
+   1359
+  ],
+  [
+   "@w",
+   1331
+  ],
+  [
+   "$WP",
+   1007
+  ],
+  [
+   "$WW",
+   526
+  ],
+  [
+   "$!?",
+   521
+  ],
+  [
+   "@k",
+   169
+  ],
+  [
+   "$WC",
+   168
+  ],
+  [
+   "$WZ",
+   152
+  ],
+  [
+   "$!!",
+   71
+  ],
+  [
+   "$WQ",
+   65
+  ],
+  [
+   "$?s",
+   62
+  ],
+  [
+   "$WSB",
+   59
+  ],
+  [
+   "$nt",
+   45
+  ],
+  [
+   "$BI",
+   30
+  ],
+  [
+   "$WT",
+   30
+  ],
+  [
+   "%d",
+   20
+  ],
+  [
+   "$BD",
+   20
+  ],
+  [
+   "$ng",
+   19
+  ],
+  [
+   "%s",
+   16
+  ],
+  [
+   "$WS",
+   14
+  ],
+  [
+   "$WSA",
+   11
+  ],
+  [
+   "$WO",
+   8
+  ],
+  [
+   "%",
+   4
+  ],
+  [
+   "$?m",
+   4
+  ],
+  [
+   "@kgsup",
+   2
+  ],
+  [
+   "$WV",
+   1
+  ]
+ ]
+}
