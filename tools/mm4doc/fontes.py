@@ -15,6 +15,12 @@ Nada aqui decifra conteúdo: NCCH cifrado ou de chave fixa sem cópia legível �
 Caminhos: argumentos (`--base=`, `--update=`, `--dlc=`, `--dlc-oficial=`, `--dlc-extraida=`, `--dlc-manifesto=`) ou
 variáveis de ambiente (MM4_ROM_JP, MM4_UPDATE_JP, MM4_DLC_ARCHIVE, MM4_DLC_OFICIAL, MM4_DLC_EXTRAIDA, MM4_DLC_MANIFESTO).
 Sem nenhum dos dois, usa os nomes padrão da pasta de originais.
+Uma fonte pedida EXPLICITAMENTE (argumento ou variável de ambiente) que não existe é erro; só as do padrão podem
+faltar em silêncio (ficam em 'ausentes').
+Manifesto da pasta extraída: lista posicional (um item por índice) ou {"title_id", "sha256", "conteudos": [...]}.
+Se ele diz de qual DLC é (Title ID ou SHA-256 do CIA) e não bate com a DLC fornecida, é erro; sem identificação, o
+número de itens precisa ser o número de conteúdos da DLC fornecida, e o relatório avisa que a fonte do manifesto não
+pôde ser conferida.
 """
 from __future__ import annotations
 import hashlib, json, os, struct
@@ -57,6 +63,18 @@ def caminhos(argv=()) -> dict:
                 out[k] = Path(a[len(op):])
     if '--sem-update' in argv: out['update'] = None
     if '--sem-dlc' in argv: out.update(dlc=None, dlc_oficial=None, dlc_extraida=None, dlc_manifesto=None)
+    return out
+
+
+def explicitos(argv=()) -> set:
+    """Fontes pedidas por argumento ou variável de ambiente (as do padrão não contam)."""
+    out = {k for k, (var, _) in PADRAO.items() if os.environ.get(var)}
+    for a in argv:
+        for op, k in OPCOES.items():
+            if a.startswith(op):
+                out.add(k)
+    if '--sem-update' in argv: out.discard('update')
+    if '--sem-dlc' in argv: out -= {'dlc', 'dlc_oficial', 'dlc_extraida', 'dlc_manifesto'}
     return out
 
 
@@ -132,8 +150,12 @@ class Fontes:
 
     def __init__(self, argv=(), conferir_hash=True):
         cam = caminhos(argv)
+        pedidas = explicitos(argv)
         self._abertos, self.caminhos = {}, cam
         self.relatorio = dict(fornecidas={}, ausentes=[], avisos=[], erros=[])
+        faltam = [f'{k} ({cam[k]})' for k in sorted(pedidas) if cam.get(k) is not None and not Path(cam[k]).exists()]
+        if faltam:
+            raise SystemExit('fonte pedida e não encontrada: ' + '; '.join(faltam))
         for k in ('base', 'update', 'dlc', 'dlc_oficial'):
             p = cam.get(k)
             if p is None or not p.exists():
@@ -146,6 +168,7 @@ class Fontes:
         if self.relatorio['erros']:
             raise SystemExit('fonte com identificação errada: ' + '; '.join(self.relatorio['erros']))
         self._dlc = None
+        self._conferir_manifesto()
 
     # ---------------------------------------------------------------- identificação
     def _identificar(self, k, p, conferir_hash):
@@ -226,6 +249,27 @@ class Fontes:
             self._dlc.append(d)
         return self._dlc
 
+    def _conferir_manifesto(self):
+        """O manifesto da pasta extraída pertence à DLC fornecida? (erro se ele mesmo disser que não)"""
+        p = self.caminhos.get('dlc_manifesto')
+        if not p or not Path(p).exists() or not self.tem('dlc'):
+            return
+        m = json.loads(Path(p).read_text(encoding='utf-8'))
+        info = self.relatorio['fornecidas'].get('dlc', {})
+        if isinstance(m, dict) and (m.get('title_id') or m.get('sha256')):
+            if m.get('title_id') and str(m['title_id']).upper() != info.get('title_id'):
+                raise SystemExit(f'manifesto da DLC de outra fonte: Title ID {m["title_id"]}, a DLC fornecida é {info.get("title_id")}')
+            if m.get('sha256') and info.get('sha256') and str(m['sha256']).lower() != info['sha256']:
+                raise SystemExit('manifesto da DLC de outra fonte: o SHA-256 do CIA não bate com a DLC fornecida')
+            if m.get('sha256') and not info.get('sha256'):
+                self.relatorio['avisos'].append('manifesto da DLC: SHA-256 do CIA não conferido (rode sem --no-hash)')
+        else:
+            n = len(m if isinstance(m, list) else m.get('conteudos', []))
+            if n != info.get('conteudos'):
+                raise SystemExit(f'manifesto da DLC de outra fonte: {n} conteúdos, a DLC fornecida tem {info.get("conteudos")}')
+            self.relatorio['avisos'].append('manifesto da DLC sem identificação da fonte (Title ID/SHA-256): só o número de '
+                                            'conteúdos foi conferido')
+
     def _manifesto_dlc(self):
         p = self.caminhos.get('dlc_manifesto')
         if not p or not Path(p).exists():
@@ -248,7 +292,7 @@ class Fontes:
            (`--dlc-manifesto=`); sem manifesto é usada mas marcada 'extraido_nao_verificado'.
         Uma pasta extraída de conteúdo dos casos 1 ou 2 é conferida arquivo a arquivo contra a leitura direta
         (divergência = erro). Conteúdo que não dá para ler fica em `self.dlc_indisponiveis`."""
-        self.dlc_indisponiveis, self.dlc_verificacao = [], {}
+        self.dlc_indisponiveis, self.dlc_verificacao, self.dlc_leitura = [], {}, {}
         if not self.tem('dlc'):
             return
         ext = self.caminhos.get('dlc_extraida')
@@ -270,6 +314,7 @@ class Fontes:
                     ok = set(ext_arq) == set(rom) and all(
                         hashlib.sha256(ext_arq[k].read_bytes()).digest() == hashlib.sha256(rom[k].bytes()).digest() for k in rom)
                     self.dlc_verificacao[idx] = 'extracao_confere' if ok else 'EXTRACAO_DIVERGE'
+                self.dlc_leitura[idx] = 'claro' if d['fonte'] == 'dlc' else 'oficial_mesmo_id'
                 yield from diretos
                 continue
             if (pasta is None or not pasta.exists()) and manif is not None and manif.get(idx) == {}:
@@ -290,6 +335,7 @@ class Fontes:
                     continue
                 leitura = 'extraido_verificado'
             self.dlc_verificacao[idx] = leitura
+            self.dlc_leitura[idx] = leitura
             for f in arqs:
                 yield ItemArquivo(rot, f.relative_to(pasta).as_posix(), leitura, f)
 
@@ -297,12 +343,17 @@ class Fontes:
         """Para os relatórios: fontes fornecidas/ausentes e, da DLC, o que foi lido de onde e o que ficou indisponível."""
         r = dict(self.relatorio)
         if self.tem('dlc'):
+            if not hasattr(self, 'dlc_leitura'):   # as estatísticas só existem depois de percorrer a DLC
+                for _ in self.itens_dlc():
+                    pass
             cs = self.conteudos_dlc()
             from collections import Counter
             r['dlc'] = dict(conteudos=len(cs), por_modo=dict(Counter(c['modo'] for c in cs)),
                             romfs_vazia=sum(1 for c in cs if c['romfs_bytes'] == 0),
                             verificacao_da_pasta_extraida=dict(Counter(getattr(self, 'dlc_verificacao', {}).values())),
-                            indisponiveis=getattr(self, 'dlc_indisponiveis', []))
+                            indisponiveis=getattr(self, 'dlc_indisponiveis', []),
+                            leitura_por_conteudo={str(k): v for k, v in sorted(self.dlc_leitura.items())},
+                            divergencias_da_pasta=sorted(str(k) for k, v in self.dlc_verificacao.items() if v.startswith('EXTRACAO')))
         return r
 
 

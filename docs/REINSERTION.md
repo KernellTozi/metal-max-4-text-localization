@@ -19,6 +19,17 @@ out/relatorio.json                                         everything that was d
 optional --rom=new.3ds                                     a rebuilt cartridge (BASE variant)
 ```
 
+**Delivery is all or nothing.** Everything is built in a temporary folder next to the output. The cartridge, if asked
+for, is written to a temporary file and verified (`ok` must be true: IVFC tree, superblocks, every ExeFS member hash,
+changed files, `.code`, icon). Only then are the folder and the cartridge renamed into place, with `status: "ok"` in
+the report. On any failure nothing is delivered and the temporary files are removed. The output folder and the
+cartridge must not exist yet, the cartridge may not be inside the output folder, and neither may be one of the
+sources.
+
+**Variants.** Without `--variants`, BASE is built, plus UPDATE_1_1 when Update 1.1 was given (`variantes.automatica`
+in the report). `--variants=` accepts only `BASE` and `UPDATE_1_1`; an unknown name, an empty list, or `UPDATE_1_1`
+without the update is an error. `--rom` needs BASE.
+
 ## 1. Input: translations
 
 - **`.po`** files made from the `.pot` templates (`03_gerar_po.py`). The header carries `X-Origem` (origin: `base`,
@@ -28,6 +39,15 @@ optional --rom=new.3ds                                     a rebuilt cartridge (
   `translation` and `source` are also accepted. Escapes: `\n \r \t \0 \\`.
 - **Provenance:** if an entry carries the original text and it is not identical to the current text for that key, the
   translation was made for another version of the file. This is an **error**, unless you pass `--accept-changed-source`.
+- **Optional provenance by hash:** a `source_sha256` column in the `.tsv`, an `X-Source-SHA256` header in the `.po`, or
+  a sidecar `<file>.source.json` (`{"base": "<sha256>", …}`) says which source file the translation was made from. When
+  present it is compared with your file (`relatorio.json` → `proveniencia`: checked, not checkable, divergent). It is
+  never required.
+- **Empty, untranslated, fuzzy:** an empty `msgstr` or TSV cell = not translated (ignored). `<!empty>` = intentionally
+  empty, counted apart (`vazias_intencionais`). `fuzzy` entries are ignored. Formats where an empty text is not
+  possible (SMDH, NPC names, fixed DLC fields, catalogue) refuse `<!empty>` with an error.
+- `.tsv`: UTF-8 or UTF-16 (with BOM); a quoted cell may hold real line breaks (CRLF becomes `\n`). Missing
+  required columns and a key given twice are errors with the line number.
 - The same key with two different translations is an error.
 
 ## 2. Validation rules (`mm4kit/codigos.py`)
@@ -37,6 +57,8 @@ optional --rom=new.3ds                                     a rebuilt cartridge (
 | Same number of pages (NUL) | error |
 | Speaker codes `$!?(KEY)` / `$!!(KEY)`: same keys, same order, same page. **The key is never translated**: it is the Japanese name, whose CRC32 the game looks up in `name_npc.arr` | error |
 | Choices `$WSA/$WSB[1](…)` and conditions `$?s/$?m/$?r(…)`: same commands, same number of arguments (the arguments themselves are translated) | error |
+| **Inside each argument**: the same substitutions, waits, printf, speakers, nested conditions and pages as the same argument of the original. Moving a substitution from one branch to another changes the meaning, because the game picks the branch | error |
+| Pages: the same speakers, choices and waits on each page, in the same relative order | error |
 | Waits (`$WP` `$WV12` `@w30` `@k` …) and printf formats (`%d`, `%s` …): same sequence | error |
 | Substitutions (`$_X`, `$np1`, `$BN` …): same multiset. Different order is only a warning (not proven safe) | error / warning |
 | A `$` or `@` that does not form a known code (a typo). Literal ones already in the original, such as `@` in the credits, may stay | error |
@@ -66,6 +88,10 @@ Every rebuilt file is **read back** with the same reader that exported it, and e
 Pools padded in place (`.nam`, `menu.text.txt`) are checked **by byte address**: the extra NUL creates an empty entry,
 so the pool index of later strings shifts. Speaker names are checked in pool order. One mismatch blocks the whole build.
 
+Report statuses: `relatorio.json` → `status` is `ok` only after the whole delivery succeeded; `so_conferir`
+(validate) writes nothing. `mm4.py check-code` (no game files) validates only entries that carry the original text,
+and says how many it validated and ignored, and why; with none validated it exits with code 1.
+
 ## 4. The executable (`exefs/.code`, BASE and 1.1 separately)
 
 The decompressed `.code` is loaded at `0x00100000`. Section sizes come from the ExHeader (`.text` ends at
@@ -86,6 +112,13 @@ Policy (nothing is moved without proof that every known reference will follow it
    needs every string in the run to have at least one absolute pointer, no PC-relative reference and no reference to
    its middle. Alignment is kept, every pointer is rewritten, and the total size of the run does not change.
 3. Otherwise → error: shorten the text.
+
+Before writing, every pointer word that will be rewritten is checked: it may not lie inside another changed region,
+inside a text that is itself referenced (bytes of a string that happen to look like an address), or inside the u16
+fields of a table found in §4. After writing, every pointer is read back, and **every byte outside the changed
+regions and pointer words is compared with the original** (`bytes_fora_conferidos`). What a static check cannot see:
+addresses computed at run time. That is why a run is repacked only when every string in it has a known pointer, and
+a string with no known pointer is only changed in place.
 
 Measured on BASE: 1,226 of 1,250 exported strings can be replaced by a text of the same byte length or shorter. 24 have
 a reference to their middle. A Latin-script translation usually needs **fewer bytes** than the Japanese (3 bytes per
@@ -117,22 +150,37 @@ it was (texts are only appended), so that one place would still show the old tex
   their installation.
 - **DLC**: each content (`dlc/<index>`) is independent. The `.app` is rebuilt only from a content that can be read
   without decryption (see [SOURCES.md](SOURCES.md)). Otherwise only the translated files are written.
+- **Sources given explicitly** (`--update=`, `--dlc=`, `--dlc-extraida=`, … or their environment variables) that do
+  not exist are an error. Only the default names may be missing silently. A DLC manifest that names another Title
+  ID or CIA hash is an error; a manifest without that identification must at least have the same number of contents,
+  and the report says that its source could not be checked. Contents read from an extracted folder without a
+  manifest are labelled `extraido_nao_verificado` (`fontes.dlc.leitura_por_conteudo` in the report), with a warning:
+  they can be used for research, but they prove nothing about the original.
 
 ## 6. Rebuilding containers
 
 - **RomFS (IVFC)**: files are replaced (size may change) in their original order with 16-byte alignment. Directory
   and file metadata are kept, with only offset and size changed. The level-2, level-1 and master hashes are recomputed,
   as are the NCCH header fields and superblock hashes. Adding new files is not supported.
-- **Cartridge (`--rom`)**: partition 0 is rebuilt (ExeFS + RomFS). Partitions 1 (manual) and 7 (system update) are
+- **Cartridge (`--rom`)**: partition 0 is rebuilt (ExeFS + RomFS). The translated HOME-menu title (SMDH `icon`) goes
+  into the ExeFS too, and every ExeFS member hash is verified. Partitions 1 (manual) and 7 (system update) are
   copied and moved if needed. The file size and the declared cartridge capacity do not change. The whole IVFC tree
   and both superblocks are verified after writing. Only cartridges and contents **without encryption** are accepted:
   the kit contains no cryptography.
 - **DLC content (`.app`)**: same RomFS rebuild. The ExeFS icon is replaced in place (same size) with its hashes.
 
-## 7. What is not covered by the kit (see [ROADMAP.md](ROADMAP.md))
+## 7. Fonts, textures, widths and patches (since 2.1.0)
 
-- Fonts (BCFNT: adding glyphs, widths) and textures (F3XT/CGFX) are documented in [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md);
-  the kit does not edit them yet.
+- Fonts: `mm4.py font-info`, `font-add` (new glyphs from your PNGs, in new sheets) — [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md).
+- Width in pixels: `mm4.py check-width <font> <translations> [--max=N]` measures each line with the font's CWDH
+  widths; it warns when a line is wider than the widest line of the original and fails over `--max`.
+- Textures: `mm4.py texture-export` / `texture-import` (F3XT, BCLIM, CGFX; same size and format; no ETC1 encoder).
+- Patches per file: `mm4.py patch-make` / `patch-apply` (BPS, VCDIFF), besides `exefs/code.ips`.
+
+The modules behind them, with examples: [MODULES.md](MODULES.md).
+
+## 8. What is not covered by the kit (see [ROADMAP.md](ROADMAP.md))
+
 - `.nut` scripts: their strings are almost all debug/internal. Translating them is not supported.
 - Videos (MOFLEX): see [AUDIOVISUAL.md](AUDIOVISUAL.md).
-- Line width on screen: the kit checks bytes and structure, not pixels. Check long lines in the game.
+- Window sizes per text type: `check-width` compares with the original, but only the game shows the real limit.

@@ -3,8 +3,34 @@
 ## 1. Synthetic tests (no game files needed)
 
 ```powershell
-python -X utf8 -B tools/testes/teste_kit.py      # prints "tudo ok" and exits 0; any failure exits 1
+python -X utf8 -B tools/testes/teste_kit.py                # 13 tests: formats, codes, executable, IPS
+python -X utf8 -B tools/testes/teste_consolidacao.py       # 16 tests: one or more per fix of 2.1.0
+python -X utf8 -B tools/testes/teste_fontes_texturas.py    # 13 tests: fonts, widths, textures, commands
+python -X utf8 -B tools/testes/teste_patches.py            # 6 tests: BPS and VCDIFF with separate decoders
+python -X utf8 -B tools/testes/teste_repositorio.py        # 3 tests: links, MODULES.md examples, publication audit
 ```
+
+Each prints its result and exits 1 on any failure. GitHub Actions runs all of them on Windows and Linux, with
+Python 3.11 and 3.13; the Linux job also applies every VCDIFF patch with `xdelta3`.
+
+`teste_consolidacao.py` covers the 2.1.0 fixes, each with a test that failed before the fix:
+- control codes inside each branch (`$?s(Olá $_0,Olá $_1)` → `$?s(Olá,Olá)` is an error), per-page order;
+- a failed cartridge check blocks delivery; the translated SMDH goes into the cartridge with its ExeFS hash;
+- outputs: existing ROM, ROM inside the output folder, ROM equal to a source, a report that cannot be written, a ROM
+  that appears during the build — nothing is delivered, nothing is left behind;
+- sources: an explicit source that does not exist, a DLC manifest from another source, contents read from a folder
+  without a manifest labelled as not verified;
+- empty / untranslated / fuzzy / `<!empty>` counted apart; `<!empty>` refused where the format cannot hold it;
+  UTF-16 TSV, line breaks inside cells, duplicate keys, missing columns;
+- `check-code` reports validated and ignored entries and fails when none was validated; optional provenance by hash;
+- IPS: bad header, missing `EOF`, truncated records, incomplete RLE, offsets past the file, wrong file size,
+  records at `0x454F46`, the 65,535-byte limit;
+- variants: automatic, explicit, unknown, update asked for but not given;
+- executable: a pointer inside another changed region or inside referenced text, protected u16 fields, every byte
+  outside the changed areas compared;
+- publication audit: files tracked by git despite `.gitignore`, upper-case extensions, keys and credentials.
+
+The older list (formats and containers in `teste_kit.py`):
 
 They build every format from scratch and test round trips and edge cases:
 - `.msg` with pages, accents, shared IDs (split or kept), speaker names; corrupt (truncated) file;
@@ -21,7 +47,17 @@ They build every format from scratch and test round trips and edge cases:
 
 ## 2. Tests on your own files (local only)
 
-These need the original files, and their results are not published. The maintainers ran them for 2.0.0:
+These need the original files, and their results are not published. The maintainers ran them for 2.0.0, and again
+for 2.1.0 where the code changed:
+
+| 2.1.0 test | Result |
+|---|---|
+| Control-code checker on the 60,046 original texts against themselves | 0 errors (3 texts have codes inside branches) |
+| Full build with the synthetic translation, written into a copy of the cartridge, with every new check | same 808 problems in the first pass, 407 keys removed, then 0 errors; 47 s; status `ok`; IVFC tree, superblocks, every ExeFS member hash, 371 changed files, `.code` and the translated SMDH verified; test cartridge deleted |
+| Fonts: the five fonts read, accented letters added (copies of base glyphs), read back | all five: map, widths and old sheets unchanged, new glyphs exact; `font_main14` (946 sheets of 32×32) grew to 949; the Brazilian Portuguese font made with the project's own tool (40 sheets, 3,818 glyphs) read by `fonte.py` |
+| Textures: a random sample of F3XT, BCLIM, CGFX and `map/tex/pack` entries (up to 256×256) | 202 textures in RGBA8, RGB8, RGBA4, RGBA5551, RGB565, L8, ETC1 and ETC1A4: decode → encode identical for every direct format, unchanged `trocar` gives the same file for all; 0 failures. 17 larger ones skipped for time (pure-Python decoder) |
+
+The 2.0.0 tests:
 
 | Test | Result |
 |---|---|

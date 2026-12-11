@@ -64,7 +64,11 @@ def copiar_ferramentas():
 EXT_PROIBIDA = {'.3ds', '.cci', '.cia', '.cxi', '.app', '.tmd', '.tik', '.nds', '.bin', '.code', '.ips', '.bps', '.xdelta',
                 '.msg', '.nam', '.arr', '.set', '.nut', '.bcfnt', '.bclim', '.bcma', '.bclyt', '.darc', '.arc', '.cgfx',
                 '.bcmdl', '.moflex', '.bcwav', '.bcstm', '.mp4', '.wav', '.ogg', '.po', '.pot', '.mo', '.sav', '.zip', '.7z',
-                '.rar', '.key', '.pem', '.pyc', '.png', '.jpg'}
+                '.rar', '.key', '.pem', '.pyc', '.png', '.jpg', '.ttf', '.otf', '.woff', '.woff2', '.bak', '.p12', '.pfx',
+                '.vcdiff', '.bctex', '.f3xt', '.bcsar', '.tex'}
+# arquivos de segredo ou chave, pelo nome (qualquer pasta)
+NOMES_PROIBIDOS = {'credentials.json', 'aes_keys.txt', 'seeddb.bin', '.env', 'id_rsa', 'id_ed25519', 'boot9.bin',
+                   'secret_sector.bin', 'movable.sed'}
 IMAGENS_OK = 'docs/img/'            # só gráficos próprios (SVG) ficam aqui
 LIMITE_BYTES = 8 << 20
 # exemplos técnicos curtos são permitidos (padrões nas ferramentas, exemplos nas docs); corpus não:
@@ -95,23 +99,48 @@ def ignorado(rel, padroes):
     return False
 
 
+def arquivos_do_git(raiz):
+    """(arquivos que o git levaria, rastreados apesar do .gitignore) num clone; (None, []) fora de um clone.
+    'Levaria' = rastreados (inclusive os preparados para commit) + não rastreados que o .gitignore não bloqueia.
+    Um arquivo já rastreado continua indo para o GitHub mesmo que o .gitignore passe a citá-lo."""
+    import shutil as _sh, subprocess
+    if not (Path(raiz) / '.git').exists() or not _sh.which('git'):
+        return None, []
+    def ls(*a):
+        r = subprocess.run(['git', '-C', str(raiz), '-c', 'core.quotepath=off', 'ls-files', '-z', *a],
+                           capture_output=True, check=True)
+        return [x for x in r.stdout.decode('utf-8').split('\0') if x]
+    levaria = set(ls('--cached')) | set(ls('--others', '--exclude-standard'))
+    return sorted(levaria), sorted(ls('--cached', '-i', '--exclude-standard'))
+
+
 def auditar(raiz=None) -> list[str]:
-    """Problemas que impedem a publicação (lista vazia = pode publicar). Olha só o que o git levaria (segue o
-    .gitignore), e confere que o .gitignore bloqueia cada extensão proibida e as pastas de saída."""
-    raiz = raiz or PUB
+    """Problemas que impedem a publicação (lista vazia = pode publicar). Num clone, olha o que o git levaria
+    (rastreados, preparados e não rastreados fora do .gitignore) e acusa arquivos rastreados que o .gitignore cita;
+    fora de um clone, simula o .gitignore. Confere também que o .gitignore bloqueia cada extensão proibida e as pastas
+    de saída. Não apaga nem tira nada do git: só lista."""
+    raiz = Path(raiz or PUB)
     erros = []
     padroes = padroes_gitignore(raiz)
+    do_git, rastreados_ignorados = arquivos_do_git(raiz)
+    for rel in rastreados_ignorados:
+        erros.append(f'{rel}: rastreado pelo git apesar do .gitignore (iria para o GitHub; tire com git rm --cached)')
     for e in sorted(EXT_PROIBIDA - {'.png', '.jpg', '.pyc'}):
         if padroes and not ignorado(f'x/a{e}', padroes):
             erros.append(f'.gitignore não bloqueia *{e}')
     for d in ('saida', 'romfs', 'exefs', 'build', 'layeredfs'):
         if padroes and not ignorado(f'{d}/a.txt', padroes):
             erros.append(f'.gitignore não bloqueia {d}/')
-    for f in sorted(raiz.rglob('*')):
-        if not f.is_file() or '.git' in f.relative_to(raiz).parts or '__pycache__' in f.relative_to(raiz).parts:
-            continue
+    if do_git is not None:
+        candidatos = [raiz / r for r in do_git if (raiz / r).is_file()]
+    else:
+        candidatos = [f for f in sorted(raiz.rglob('*')) if f.is_file()
+                      and '.git' not in f.relative_to(raiz).parts and '__pycache__' not in f.relative_to(raiz).parts
+                      and not ignorado(f.relative_to(raiz).as_posix(), padroes)]
+    for f in candidatos:
         rel = f.relative_to(raiz).as_posix()
-        if ignorado(rel, padroes):
+        if f.name.lower() in NOMES_PROIBIDOS:
+            erros.append(f'{rel}: arquivo de chave ou segredo')
             continue
         ext = f.suffix.lower()
         if ext in EXT_PROIBIDA and not (ext in ('.png', '.jpg') and rel.startswith(IMAGENS_OK)):

@@ -1,8 +1,9 @@
 """Reconstrução de um cartucho (.3ds/.cci SEM cifra) com arquivos da RomFS trocados e, opcionalmente, um .code novo.
 
 Generaliza o reconstrutor da tradução PT-BR (ROM de teste aprovada em jogo em 07/12/2026). Partição 0 (o jogo):
-- ExeFS: o .code vai DESCOMPRIMIDO (a flag de compressão do ExHeader é desligada e o hash do ExHeader refeito),
-  os outros membros (icon, banner, logo) ficam iguais; hashes do ExeFS refeitos;
+- ExeFS: o .code vai DESCOMPRIMIDO (a flag de compressão do ExHeader é desligada e o hash do ExHeader refeito);
+  o ícone (SMDH, título do menu HOME) pode ser trocado por um do mesmo tamanho; banner e logo ficam iguais;
+  hashes do ExeFS refeitos;
 - RomFS: romfs.reconstruir (árvore IVFC refeita);
 - cabeçalho NCCH: tamanhos, posições e hashes das áreas; NCSD: tabela de partições.
 As partições 1 (manual) e 7 (atualização do sistema) são copiadas como estão, deslocadas se preciso. O tamanho do
@@ -22,7 +23,7 @@ from .texto import exigir
 MIDIA = 0x200
 
 
-def _exefs(mm, ini, tam, code_novo):
+def _exefs(mm, ini, tam, code_novo, icon_novo=None):
     membros = []
     for k in range(10):
         nome, off, ln = struct.unpack_from('<8sII', mm, ini + k * 16)
@@ -34,6 +35,9 @@ def _exefs(mm, ini, tam, code_novo):
     for k, nome, dado in membros:
         if nome == '.code' and code_novo is not None:
             dado = code_novo
+        if nome == 'icon' and icon_novo is not None:
+            exigir(icon_novo[:4] == b'SMDH' and len(icon_novo) == len(dado), 'ícone novo: SMDH de tamanho diferente')
+            dado = icon_novo
         struct.pack_into('<II', out, k * 16 + 8, len(out) - MIDIA, len(dado))
         out[0x1E0 - k * 32:0x200 - k * 32] = hashlib.sha256(dado).digest()
         out += dado
@@ -41,8 +45,10 @@ def _exefs(mm, ini, tam, code_novo):
     return bytes(out)
 
 
-def reconstruir(origem: Path, destino: Path, trocas: dict[str, bytes], code_novo: bytes | None = None) -> dict:
-    """trocas = {caminho na RomFS da partição 0: bytes}; code_novo = .code descomprimido (mesmo tamanho do original)."""
+def reconstruir(origem: Path, destino: Path, trocas: dict[str, bytes], code_novo: bytes | None = None,
+                icon_novo: bytes | None = None) -> dict:
+    """trocas = {caminho na RomFS da partição 0: bytes}; code_novo = .code descomprimido (mesmo tamanho do original);
+    icon_novo = SMDH (título e ícone do menu HOME) traduzido, do mesmo tamanho."""
     destino = Path(destino)
     exigir(not destino.exists(), f'{destino} já existe (não sobrescrevo)')
     with Path(origem).open('rb') as fo, mmap.mmap(fo.fileno(), 0, access=mmap.ACCESS_READ) as mm:
@@ -65,7 +71,7 @@ def reconstruir(origem: Path, destino: Path, trocas: dict[str, bytes], code_novo
             exigir(len(code_novo) == len(code_orig), '.code novo com tamanho diferente do original')
             prefixo[MIDIA + 0x0D] &= 0xFE   # ExHeader: código não comprimido
             prefixo[0x160:0x180] = hashlib.sha256(bytes(prefixo[MIDIA:MIDIA + exh_tam])).digest()
-        exe = _exefs(mm, exefs_ini, exefs_ln * MIDIA, code_novo)
+        exe = _exefs(mm, exefs_ini, exefs_ln * MIDIA, code_novo, icon_novo)
         novo_romfs = R.al(exefs_ini + len(exe), 0x1000)
         fim_orig = max(o * MIDIA + t * MIDIA for o, t in parts if t)
         with destino.open('x+b') as f:
@@ -100,11 +106,13 @@ def reconstruir(origem: Path, destino: Path, trocas: dict[str, bytes], code_novo
             f.write(b'\xff' * resto if mm[len(mm) - 1] == 0xFF else b'\0' * resto)
             exigir(f.tell() == len(mm), 'tamanho final do cartucho diferente do original')
     return dict(arquivo=destino.name, particao0_bytes=novo_tam0, delta=delta, romfs_bytes=romfs_tam,
-                arquivos_trocados=len(trocas), code_trocado=code_novo is not None)
+                arquivos_trocados=len(trocas), code_trocado=code_novo is not None, icon_trocado=icon_novo is not None)
 
 
-def verificar(caminho: Path, trocas: dict[str, bytes], code_novo: bytes | None = None) -> dict:
-    """Relê o cartucho reconstruído: hashes do ExeFS, da RomFS (árvore inteira) e dos superblocos; arquivos trocados."""
+def verificar(caminho: Path, trocas: dict[str, bytes], code_novo: bytes | None = None,
+              icon_novo: bytes | None = None) -> dict:
+    """Relê o cartucho reconstruído: hashes do ExeFS (superbloco e cada membro), da RomFS (árvore inteira) e dos
+    superblocos; arquivos trocados, .code e ícone. `ok` só é verdadeiro se tudo conferir."""
     with Path(caminho).open('rb') as fo, mmap.mmap(fo.fileno(), 0, access=mmap.ACCESS_READ) as mm:
         n = C.ler_ncch(mm, struct.unpack_from('<I', mm, 0x120)[0] * MIDIA, 'p0')
         r_ini, _ = n.secoes['romfs']
@@ -116,6 +124,16 @@ def verificar(caminho: Path, trocas: dict[str, bytes], code_novo: bytes | None =
         sup_e = hashlib.sha256(mm[e_ini:e_ini + C.u32(h, 0x1A8) * unid]).digest() == h[0x1C0:0x1E0]
         arqs = {a.caminho: a for a in n.romfs}
         trocados = all(bytes(mm[arqs[c].deslocamento:arqs[c].deslocamento + arqs[c].tamanho]) == v for c, v in trocas.items())
+        membros_ok = True
+        for k in range(10):
+            nm, off, ln = struct.unpack_from('<8sII', mm, e_ini + k * 16)
+            if nm.strip(b'\0'):
+                d = bytes(mm[e_ini + MIDIA + off:e_ini + MIDIA + off + ln])
+                membros_ok &= hashlib.sha256(d).digest() == bytes(mm[e_ini + 0x1E0 - k * 32:e_ini + 0x200 - k * 32])
+        icon_ok = True
+        if icon_novo is not None:
+            a = next((x for x in n.exefs if x.caminho == 'exefs/icon'), None)
+            icon_ok = a is not None and bytes(mm[a.deslocamento:a.deslocamento + a.tamanho]) == icon_novo
         code_ok = True
         if code_novo is not None:
             a = next(x for x in n.exefs if x.caminho == 'exefs/.code')
@@ -123,5 +141,6 @@ def verificar(caminho: Path, trocas: dict[str, bytes], code_novo: bytes | None =
         parts = [C.ler_ncch(mm, o * MIDIA, f'p{i}').codigo_produto for i, (o, t) in
                  enumerate(struct.unpack_from('<II', mm, 0x120 + 8 * i) for i in range(8)) if t]
         return dict(ivfc_ok=ver['ok'], blocos=ver['blocos'], arquivos=ver['arquivos'], superbloco_romfs=sup,
-                    superbloco_exefs=sup_e, trocados_conferem=trocados, code_confere=code_ok, particoes=parts,
-                    ok=ver['ok'] and sup and sup_e and trocados and code_ok)
+                    superbloco_exefs=sup_e, membros_exefs=membros_ok, trocados_conferem=trocados, code_confere=code_ok,
+                    icon_confere=icon_ok, particoes=parts,
+                    ok=bool(ver['ok'] and sup and sup_e and membros_ok and trocados and code_ok and icon_ok))

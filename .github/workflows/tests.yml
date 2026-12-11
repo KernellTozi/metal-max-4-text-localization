@@ -1,0 +1,35 @@
+# Synthetic tests only: no ROM, no game files, no translation is downloaded or needed.
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install xdelta3 (Linux) to check the VCDIFF patches with an independent decoder
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xdelta3
+      - name: Kit (control codes, text formats, executable strings, IPS)
+        run: python -X utf8 -B tools/testes/teste_kit.py
+      - name: Fixes of 2.1.0 (sources, DLC, builds, reports, publication audit)
+        run: python -X utf8 -B tools/testes/teste_consolidacao.py
+      - name: Fonts and textures
+        run: python -X utf8 -B tools/testes/teste_fontes_texturas.py
+      - name: BPS and VCDIFF patches
+        run: python -X utf8 -B tools/testes/teste_patches.py
+      - name: Links, documentation examples and publication audit
+        run: python -X utf8 -B tools/testes/teste_repositorio.py
+      - name: The command line starts and prints its usage
+        run: python -X utf8 -B tools/mm4.py help

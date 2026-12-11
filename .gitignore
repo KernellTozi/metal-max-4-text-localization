@@ -56,6 +56,15 @@ inventario_texturas/
 locale/
 locale_tecnico/
 textos_jp/
+# Fonts (the game's and any you add)
+*.ttf
+*.otf
+*.woff
+*.woff2
+# Images and textures exported from the game
+*.tex
+*.png
+!docs/img/*.png
 # Saves, backups, archives, temporary files
 *.sav
 *.bak
@@ -72,6 +81,14 @@ venv*/
 Thumbs.db
 desktop.ini
 # Secrets
+*.p12
+*.pfx
+credentials.json
+boot9.bin
+secret_sector.bin
+movable.sed
+id_rsa
+id_ed25519
 *.key
 *.pem
 .env

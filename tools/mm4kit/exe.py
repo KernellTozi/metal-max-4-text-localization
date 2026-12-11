@@ -10,6 +10,13 @@ Política (nada é movido sem prova de que todas as referências conhecidas ser�
    strings dela tiverem ≥ 1 ponteiro absoluto, nenhum ADR e nenhuma referência ao meio. Cada string mantém o
    alinhamento que tinha; todos os ponteiros absolutos são reescritos; o tamanho total da sequência não muda;
 3. sem referência conhecida, ou com ADR, e sem caber no lugar: erro (encurte a tradução).
+Antes de gravar, cada palavra de ponteiro a reescrever é conferida: não pode estar dentro de uma região que esta
+montagem também muda (outra sequência, uma string trocada no lugar, um campo de tabela u16 de um .nam: `protegidos`)
+nem dentro do texto de uma string referenciada (aí é texto que por acaso parece um endereço, não um ponteiro).
+Depois, todos os bytes fora das regiões permitidas são comparados com o original (`bytes_fora_conferidos`).
+Limites que continuam: uma palavra de DADOS (não texto) igual ao endereço de uma string movida seria reescrita
+também; referências calculadas em tempo de execução não são achadas. Por isso só se move o que tem prova, e cada
+string movida precisa ser vista no jogo.
 O resultado é o .code novo do mesmo tamanho e um IPS (exefs/code.ips), conferidos por releitura.
 Endereços e deslocamentos mudam entre BASE e 1.1: cada variante é calculada a partir do seu próprio .code.
 """
@@ -57,6 +64,23 @@ class Executavel:
         """Referências (absolutas ou ADR) a posições dentro de (ini, fim]."""
         return [o for o in range(ini + 1, fim + 1) if self.refs(o) != (0, 0)]
 
+    def dentro_de_texto(self, w: int) -> int | None:
+        """Início da string referenciada (ponteiro absoluto ou ADR) cujo texto contém a palavra em w..w+3, ou None."""
+        code = self.code
+        s = w
+        while s > 0 and w - s < 256 and code[s - 1] != 0:
+            s -= 1
+        if s > 0 and code[s - 1] != 0:
+            return None
+        if self.refs(s) == (0, 0):
+            return None
+        fim = code.find(0, s)
+        if fim < w + 3 or not _parece_texto(code[s:fim]):
+            # o NUL da string pode ser o último byte da palavra (ex.: 'CBA\0')
+            if not (fim == w + 3 and _parece_texto(code[s:fim])):
+                return None
+        return s
+
     def movivel(self, ini, raw):
         a, d = self.refs(ini)
         return a >= 1 and d == 0 and not self.refs_no_meio(ini, ini + len(raw))
@@ -95,12 +119,16 @@ class Executavel:
         return seq
 
 
-def montar(code: bytes, edits: dict[int, str], onde='exefs/.code', avisos=None, ex: Executavel | None = None):
+def montar(code: bytes, edits: dict[int, str], onde='exefs/.code', avisos=None, ex: Executavel | None = None,
+           protegidos: set | None = None):
     """edits = {deslocamento da string no .code: tradução}. Devolve (novo .code, relatório).
-    `ex` permite reaproveitar o índice de referências do mesmo .code."""
+    `ex` permite reaproveitar o índice de referências do .code ORIGINAL. `protegidos` = posições de bytes que outra
+    parte da montagem já mudou (campos de tabelas u16 dos .nam): nenhuma string ou ponteiro pode cair nelas."""
     ex = ex or Executavel(code)
+    protegidos = set(protegidos or ())
     novo = bytearray(code)
     rel = dict(no_lugar=0, rearrumadas=0, sequencias=0, ponteiros_reescritos=0, bloqueadas=[])
+    regioes = []     # [ini, fim) de cada região reescrita (no lugar ou sequência)
     grandes, problemas = {}, []
     for off, txt in sorted(edits.items()):
         orig = _cstring(code, off)
@@ -116,11 +144,12 @@ def montar(code: bytes, edits: dict[int, str], onde='exefs/.code', avisos=None, 
                 problemas.append(f'{onde} 0x{off:06X}: há referência ao meio da string (0x{meio[0]:X}): não dá para trocar no lugar')
                 continue
             novo[off:off + len(orig) + 1] = val + b'\0' * (len(orig) + 1 - len(val))
+            regioes.append((off, off + len(orig) + 1))
             rel['no_lugar'] += 1
         else:
             grandes[off] = val
     # strings maiores: rearrumar a sequência de cada uma
-    feitas = set()
+    feitas, planos = set(), []
     for off, val in sorted(grandes.items()):
         if off in feitas:
             continue
@@ -147,22 +176,68 @@ def montar(code: bytes, edits: dict[int, str], onde='exefs/.code', avisos=None, 
                              f'não comporta as traduções ({p - ini} bytes): encurte')
             feitas.update(s for s, _ in seq)
             continue
+        planos.append((ini, fim, destino))
+        regioes.append((ini, fim))
+        feitas.update(s for s, _ in seq)
+    # conferência das palavras de ponteiro ANTES de gravar qualquer sequência
+    def em_regiao(w):
+        return next(((a, z) for a, z in regioes if a < w + 4 and w < z), None)
+    escritas = []
+    for ini, fim, destino in planos:
+        for s, (d, v) in destino.items():
+            for w in ex.pos_abs.get(BASE + s, ()):
+                r = em_regiao(w)
+                if r:
+                    problemas.append(f'{onde} 0x{s:06X}: o ponteiro em 0x{w:X} está dentro de uma região que esta '
+                                     f'montagem também muda (0x{r[0]:X}–0x{r[1]:X}): não dá para mover a string')
+                    continue
+                if protegidos & set(range(w, w + 4)):
+                    problemas.append(f'{onde} 0x{s:06X}: o ponteiro em 0x{w:X} cai num campo de tabela u16 de um .nam '
+                                     'que esta montagem também muda')
+                    continue
+                t = ex.dentro_de_texto(w)
+                if t is not None:
+                    problemas.append(f'{onde} 0x{s:06X}: a palavra em 0x{w:X} parece um ponteiro, mas está dentro do '
+                                     f'texto da string 0x{t:X} (texto, não ponteiro): não dá para mover a string')
+                    continue
+                escritas.append((w, BASE + d))
+    for a, z in regioes:
+        if protegidos & set(range(a, z)):
+            problemas.append(f'{onde} 0x{a:06X}: a região 0x{a:X}–0x{z:X} cruza um campo de tabela u16 de um .nam '
+                             'que esta montagem também muda')
+    if problemas:   # todos de uma vez, uma linha por string
+        raise ErroMontagem('\n'.join(dict.fromkeys(problemas)))
+    for ini, fim, destino in planos:
         novo[ini:fim] = b'\0' * (fim - ini)
         for s, (d, v) in destino.items():
             novo[d:d + len(v)] = v
-            for w in ex.pos_abs.get(BASE + s, ()):
-                exigir(not ini <= w < fim, f'{onde}: ponteiro dentro da própria sequência (0x{w:X})')
-                struct.pack_into('<I', novo, w, BASE + d)
-                rel['ponteiros_reescritos'] += 1
-            feitas.add(s)
         rel['sequencias'] += 1
-        rel['rearrumadas'] += len(seq)
-    if problemas:   # todos de uma vez, uma linha por string
-        raise ErroMontagem('\n'.join(problemas))
+        rel['rearrumadas'] += len(destino)
+    for w, valor in escritas:
+        struct.pack_into('<I', novo, w, valor)
+        rel['ponteiros_reescritos'] += 1
     # releitura: cada string editada aparece pelo(s) seu(s) ponteiro(s) ou no lugar
     for off, txt in edits.items():
         alvos = [off] if off not in feitas else [struct.unpack_from('<I', novo, w)[0] - BASE for w in ex.pos_abs[BASE + off]]
         for a in alvos:
             exigir(_cstring(bytes(novo), a) == txt.encode('utf-8'), f'{onde} 0x{off:06X}: releitura falhou')
     exigir(len(novo) == len(code), f'{onde}: o tamanho mudou')
+    # nada fora das regiões reescritas e das palavras de ponteiro mudou
+    permitido = bytearray(len(code))
+    for a, z in regioes:
+        permitido[a:z] = b'\1' * (z - a)
+    for w, _ in escritas:
+        permitido[w:w + 4] = b'\1\1\1\1'
+    mudou = [i for i in _diferencas(code, novo) if not permitido[i]]
+    exigir(not mudou, f'{onde}: bytes mudaram fora das regiões permitidas (0x{mudou[0]:X} …)' if mudou else '')
+    rel['bytes_fora_conferidos'] = True
     return bytes(novo), rel
+
+
+def _diferencas(a: bytes, b, bloco=4096):
+    """Posições onde a e b diferem (compara por blocos: rápido mesmo com vários MiB)."""
+    for i in range(0, len(a), bloco):
+        if a[i:i + bloco] != b[i:i + bloco]:
+            for j in range(i, min(i + bloco, len(a))):
+                if a[j] != b[j]:
+                    yield j

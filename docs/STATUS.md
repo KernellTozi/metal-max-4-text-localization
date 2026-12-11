@@ -16,7 +16,8 @@ the game for this release.
 
 | Feature | Status | Evidence |
 |---|---|---|
-| Source identification (Title ID, product, TMD version, hashes, content count) | Technically validated | `mm4.py sources`; wrong Title ID rejected |
+| Source identification (Title ID, product, TMD version, hashes, content count) | Technically validated | `mm4.py sources`; wrong Title ID rejected; a missing source given explicitly and a manifest from another DLC rejected (2.1.0) |
+| All-or-nothing delivery; cartridge check required; translated SMDH in the cartridge | Technically validated | synthetic failure cases (2.1.0); full real build with every check passing |
 | DLC provenance (plain / fixed-key identical / replaced RomFS / empty; extracted folder checked) | Technically validated | 68 / 440 / 24 (12 by manifest, 12 empty); 508 of 508 directly readable contents match the extracted folder |
 | Export of all texts with keys, coverage proof by byte position | Technically validated | 0 Japanese characters outside the records in 5,835 files |
 | `.pot` export (tasks only) + technical export | Implemented | 53,786 / 10,521 entries |
@@ -36,9 +37,11 @@ the game for this release.
 | BASE / Update 1.1 precedence and sharing | Technically validated | 1,566 keys shared; 55 differences reported |
 | LayeredFS output per variant | Technically validated | 371 RomFS files + `code.ips` per variant in the full build; layout used by Azahar/Citra and Luma3DS |
 | Leftover classification (`08`) | Technically validated | 7 classes; empty run succeeds |
-| Fonts (adding accented glyphs) | Documented · method confirmed in gameplay | [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md) |
-| Textures (F3XT/CGFX editing) | Documented · method confirmed in gameplay | [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md) |
+| Fonts: BCFNT reading, glyph export, redraw, adding glyphs in new sheets (`fonte.py`, `font-add`) | Technically validated · method confirmed in gameplay | synthetic tests; the five fonts of the game read, extended and read back; the Brazilian Portuguese font (made with the project's own tool) read |
+| Width in pixels from CWDH (`check-width`) | Implemented · technically validated | synthetic tests; window sizes per text type are not known |
+| Textures: F3XT, BCLIM, CGFX to PNG and back (`textura.py`, `pica.py`) | Technically validated · method confirmed in gameplay | synthetic tests; decode → encode identical on a sample of the game's textures; ETC1/ETC1A4 decode only |
+| Patches per file: BPS and VCDIFF (`patch.py`) | Technically validated | synthetic tests with separate decoders; xdelta3 in the Linux CI job |
 | Videos (subtitles) | Documented · emulator only | [AUDIOVISUAL.md](AUDIOVISUAL.md) |
 | `.nut` script strings | Pending | almost all debug/internal |
 | Adding new files to the RomFS | Pending | not needed so far |
-| Distribution patches for a whole cartridge (xdelta/BPS) | Pending | use LayeredFS output or a third-party patch tool on the rebuilt `.3ds` |
+| Distribution patches for a whole cartridge (xdelta/BPS) | Pending | too large for the pure-Python encoder; use LayeredFS output, per-file patches, or a third-party tool on the rebuilt `.3ds` |

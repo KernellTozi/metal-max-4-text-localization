@@ -11,6 +11,11 @@ DLC: cada conteúdo é tratado à parte (dlc/<índice>): arquivos traduzidos + o
 fonte sem cifra daquele índice. Manual (base/manual) e título do HOME (exefs/icon): arquivos à parte (não há
 LayeredFS para eles; o cartucho reconstruído com --rom inclui o ícone, não o manual).
 
+Entrega (nada fica pela metade): tudo é montado numa pasta temporária ao lado da saída; o cartucho (--rom), num
+arquivo temporário ao lado do destino. O cartucho é relido e conferido (ROM.verificar) e só é entregue se `ok` for
+verdadeiro. Depois o cartucho é renomeado para o nome final e, por último, a pasta (com relatorio.json, status 'ok').
+Se algo falhar, o que esta execução já entregou é removido. Nada que já existe é sobrescrito.
+
 Saída (pasta nova; montada numa pasta temporária ao lado e renomeada só no fim):
   layeredfs/<VARIANTE>/<TitleID>/romfs/...      arquivos traduzidos (estrutura do Azahar/Citra: load/mods/<TitleID>/)
   layeredfs/<VARIANTE>/<TitleID>/exefs/code.ips patch do .code descomprimido daquela variante
@@ -31,6 +36,47 @@ from . import texto as T, exe as E, ips, manual as M, romfs as R, lz, VERSION
 from .texto import ErroMontagem, exigir
 
 TITULO = '00040000000AFD00'
+VARIANTES = ('BASE', 'UPDATE_1_1')
+# formatos em que um texto vazio não funciona (o jogo procura ou mostra o nome): '<!empty>' é recusado neles
+SEM_VAZIO = {'smdh', 'name_npc', 'nome_fixo', 'catalogo'}
+ORIGEM_FONTE = {'base': 'base', 'base/manual': 'base', 'update': 'update'}   # dlc/<n> -> 'dlc'
+
+
+def variantes_pedidas(texto: str | None):
+    """'BASE,UPDATE_1_1' -> ('BASE', 'UPDATE_1_1'); None -> None (automático: as que as fontes permitirem)."""
+    if texto is None:
+        return None
+    return tuple(v.strip().upper() for v in texto.split(',') if v.strip())
+
+
+def escolher_variantes(variantes, tem_update: bool) -> tuple[tuple, bool]:
+    """(variantes a montar, automática?). Pedido explícito: só nomes conhecidos, e cada uma precisa da sua fonte."""
+    if variantes is None:
+        return (('BASE', 'UPDATE_1_1') if tem_update else ('BASE',)), True
+    desconhecidas = [v for v in variantes if v not in VARIANTES]
+    exigir(not desconhecidas, f'variante desconhecida: {desconhecidas} (aceitas: {", ".join(VARIANTES)})')
+    exigir(variantes, 'nenhuma variante pedida (aceitas: BASE, UPDATE_1_1)')
+    exigir(tem_update or 'UPDATE_1_1' not in variantes,
+           'a variante UPDATE_1_1 foi pedida, mas a Update 1.1 não foi fornecida (--update=)')
+    return tuple(dict.fromkeys(variantes)), False
+
+
+def _gravar_relatorio(pasta: Path, rel: dict):
+    (pasta / 'relatorio.json').write_text(json.dumps(rel, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
+
+
+def _conferir_destinos(saida: Path, rom, fontes):
+    """Recusa antes de qualquer trabalho: destino existente, cartucho dentro da pasta de saída, pasta inexistente."""
+    if rom is None:
+        return None
+    rom = Path(rom)
+    exigir(not rom.exists(), f'{rom} já existe (não sobrescrevo; o cartucho original nunca é tocado)')
+    exigir(not rom.resolve().is_relative_to(saida.resolve()),
+           f'{rom} está dentro da pasta de saída {saida}: escolha outro lugar para o cartucho')
+    exigir(rom.parent.is_dir(), f'a pasta de {rom} não existe')
+    for k, c in (getattr(fontes, 'caminhos', None) or {}).items():
+        exigir(not c or Path(c).resolve() != rom.resolve(), f'{rom} é a fonte {k}')
+    return rom
 
 
 def nome(c): return c.rsplit('/', 1)[-1]
@@ -177,15 +223,25 @@ def aplicar(fmt, caminho, b, edits, var, avisos, mudancas_externas, refs_nam=Non
     raise ErroMontagem(f'{onde}: formato sem reconstrução')
 
 
-def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=('BASE', 'UPDATE_1_1'), rom=None,
-           so_conferir=False) -> dict:
+def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=None, rom=None,
+           so_conferir=False, proveniencia=None) -> dict:
+    """variantes=None: automático (BASE e, se a Update 1.1 foi fornecida, UPDATE_1_1); uma tupla: exatamente essas.
+    proveniencia (opcional) = {arquivo de tradução: {origem: SHA-256 da fonte}} (traducao.proveniencia)."""
     saida = Path(saida)
     exigir(so_conferir or not saida.exists(), f'{saida} já existe (escolha uma pasta nova)')
-    rel = dict(versao_kit=VERSION, fontes=fontes.resumo_fontes(), entradas=len(entradas), erros=[], avisos=[],
-               divergentes=[], compartilhadas=0, por_variante={}, dlc={}, extras={})
+    vs, auto = escolher_variantes(variantes, fontes.tem('update'))
+    exigir(rom is None or 'BASE' in vs, '--rom reconstrói o cartucho da BASE: inclua a variante BASE')
+    rom = None if so_conferir else _conferir_destinos(saida, rom, fontes)
+    rel = dict(status='em_andamento', versao_kit=VERSION, fontes=None, entradas=len(entradas), erros=[], avisos=[],
+               divergentes=[], compartilhadas=0, variantes=dict(montadas=list(vs), automatica=auto),
+               vazias_intencionais=sum(1 for e in entradas if 'vazio_intencional' in getattr(e, 'flags', ())),
+               proveniencia={}, por_variante={}, dlc={}, extras={})
     itens = {}
     for it in fontes.itens(incluir_sistema=False):
         itens[(it.origem, it.caminho)] = it
+    rel['fontes'] = fontes.resumo_fontes()   # depois de ler todas as fontes (a DLC é analisada ao percorrer os itens)
+    _avisos_fontes(rel)
+    _conferir_proveniencia(rel, fontes, proveniencia, aceitar_divergencia)
     # --- 1. agrupar e conferir chaves e proveniência
     grupos = collections.defaultdict(dict)
     originais = {}
@@ -205,6 +261,9 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
         fmt, regs = originais[k]
         if e.chave not in regs:
             rel['erros'].append(f'{e.fonte}: chave {e.chave!r} não existe em {e.origem}/{e.arquivo}'); continue
+        if e.traducao == '' and fmt in SEM_VAZIO and regs[e.chave] != '':
+            rel['erros'].append(f'{e.fonte}: {e.origem}/{e.arquivo}#{e.chave}: tradução vazia não funciona neste formato '
+                                f'({fmt}): o jogo usa este texto como nome'); continue
         if e.original is not None and e.original != regs[e.chave]:
             msg = f'{e.fonte}: o original de {e.origem}/{e.arquivo}#{e.chave} mudou (tradução feita para outra versão)'
             if not aceitar_divergencia:
@@ -251,7 +310,6 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
             code = itens[('update', 'exefs/.code')]
         return Variante(nome_v, arqs, code)
     resultados = {}
-    vs = [v for v in variantes if v == 'BASE' or fontes.tem('update')]
     for nome_v in vs:
         var = var_de(nome_v)
         origem_de = {c: ('update' if nome_v == 'UPDATE_1_1' and c in upd else 'base') for c in var.arquivos}
@@ -275,9 +333,11 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
             novos[c] = (nb, comp)
         # referências redirecionadas em .arr e no .code
         code = var.code()
+        protegidos = set()
         for alvo, lst in externas.items():
             if alvo == 'exefs/.code':
                 code = T.aplicar_campos(code, lst)
+                protegidos |= {pos + k for pos, _, tipo in lst for k in range(2 if tipo == 'H' else 4)}
             else:
                 base_b = novos[alvo][0] if alvo in novos else _desc(var.arquivos[alvo].bytes())[0]
                 novos[alvo] = (T.aplicar_campos(base_b, lst), _desc(var.arquivos[alvo].bytes())[1])
@@ -285,7 +345,8 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
         if code_edits:
             try:
                 code, rel_exe = E.montar(code, code_edits, 'exefs/.code', avisos,
-                                         E.Executavel(code, F.tamanho_texto(var.code_item.exheader)))
+                                         E.Executavel(var.code(), F.tamanho_texto(var.code_item.exheader)),
+                                         protegidos=protegidos)
             except ErroMontagem as ex:
                 rel['erros'] += [f'{nome_v}: {l}' for l in str(ex).splitlines()]
         patch = ips.criar(var.code(), code) if code != var.code() else None
@@ -376,14 +437,17 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
         except ErroMontagem as ex:
             rel['erros'] += str(ex).splitlines()
     if rel['erros']:
+        rel['status'] = 'erros'
         if so_conferir:
             return rel
         raise ErroMontagem(f'{len(rel["erros"])} erro(s); nada foi gravado:\n  ' + '\n  '.join(rel['erros'][:30]))
     if so_conferir:
+        rel['status'] = 'conferido_sem_gravar'
         return rel
     # --- 5. gravar (pasta temporária ao lado, renomeada no fim)
     saida.parent.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix='.mm4_montagem_', dir=saida.parent))
+    rom_tmp = rom_entregue = None
     try:
         for nome_v, (novos, patch, icon, code) in resultados.items():
             raiz = tmp / 'layeredfs' / nome_v / TITULO
@@ -417,15 +481,65 @@ def montar(fontes, entradas, saida: Path, aceitar_divergencia=False, variantes=(
         if manual:
             d = tmp / 'extras' / 'base_manual'; d.mkdir(parents=True, exist_ok=True); (d / 'Manual.bcma').write_bytes(manual)
             rel['extras']['manual'] = 'extras/base_manual/Manual.bcma (partição 1 do cartucho; sem LayeredFS)'
-        if rom and 'BASE' in resultados:
+        if rom:
             from . import rom as ROM
             novos, patch, icon, code = resultados['BASE']
             trocas = {c: (lz.recomprimir_como(comp, nb) if comp else nb) for c, (nb, comp) in novos.items()}
-            rel['rom'] = ROM.reconstruir(fontes.caminhos['base'], Path(rom), trocas, code if patch else None)
-            rel['rom']['conferencia'] = ROM.verificar(Path(rom), trocas, code if patch else None)
-        (tmp / 'relatorio.json').write_text(json.dumps(rel, ensure_ascii=False, indent=1, default=str), encoding='utf-8')
+            # arquivo temporário AO LADO do destino (mesmo disco: renomear no fim é atômico)
+            rom_tmp = rom.parent / f'.mm4_rom_{tmp.name[-8:]}_{rom.name}'
+            exigir(not rom_tmp.exists(), f'{rom_tmp} já existe')
+            rel['rom'] = ROM.reconstruir(fontes.caminhos['base'], rom_tmp, trocas, code if patch else None, icon)
+            rel['rom']['arquivo'] = rom.name
+            rel['rom']['conferencia'] = ROM.verificar(rom_tmp, trocas, code if patch else None, icon)
+            exigir(rel['rom']['conferencia']['ok'], 'conferência do cartucho reconstruído falhou: '
+                   + ', '.join(k for k, v in rel['rom']['conferencia'].items() if v is False) + '; nada foi entregue')
+        rel['status'] = 'ok'
+        rel['fontes'] = fontes.resumo_fontes()
+        _gravar_relatorio(tmp, rel)
+        # entrega: cartucho, depois a pasta (com o relatório); conferindo de novo que nada apareceu nos destinos
+        if rom:
+            exigir(not rom.exists(), f'{rom} apareceu durante a montagem: nada foi entregue')
+            rom_tmp.rename(rom); rom_entregue, rom_tmp = rom, None
+        exigir(not saida.exists(), f'{saida} apareceu durante a montagem: nada foi entregue')
         tmp.rename(saida)
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True)
+        for f in (rom_tmp, rom_entregue):
+            if f is not None and Path(f).exists():
+                Path(f).unlink()
         raise
     return rel
+
+
+def _avisos_fontes(rel):
+    """Conteúdo lido de pasta extraída sem conferência aparece como aviso explícito (pode ser usado, não é prova)."""
+    dl = (rel.get('fontes') or {}).get('dlc') or {}
+    nv = sorted(k for k, v in (dl.get('leitura_por_conteudo') or {}).items() if v == 'extraido_nao_verificado')
+    if nv:
+        rel['avisos'].append(f'DLC: {len(nv)} conteúdo(s) lidos de pasta extraída NÃO verificada (sem manifesto de hashes '
+                             f'nem leitura direta): {", ".join(nv[:20])}. Use para investigar; não prova que é o original.')
+    for k, v in (dl.get('leitura_por_conteudo') or {}).items():
+        if v == 'EXTRACAO_DIVERGE':
+            rel['avisos'].append(f'DLC {k}: a pasta extraída difere da leitura direta (a leitura direta foi usada)')
+
+
+def _conferir_proveniencia(rel, fontes, proveniencia, aceitar):
+    """Proveniência OPCIONAL das traduções (SHA-256 da fonte para a qual foram feitas). Sem ela: 'não verificável'."""
+    forn = (rel.get('fontes') or {}).get('fornecidas', {})
+    cont = dict(conferidas=0, nao_verificaveis=0, divergentes=0)
+    for arq, por_origem in (proveniencia or {}).items():
+        if not por_origem:
+            cont['nao_verificaveis'] += 1; continue
+        for origem, h in por_origem.items():
+            fonte = ORIGEM_FONTE.get(origem, 'dlc' if origem.startswith('dlc') else origem)
+            atual = (forn.get(fonte) or {}).get('sha256')
+            if not atual:
+                rel['avisos'].append(f'{arq}: proveniência de {origem} não conferida (fonte sem SHA-256 calculado: rode sem --no-hash)')
+                cont['nao_verificaveis'] += 1
+            elif atual.lower() != str(h).lower():
+                msg = f'{arq}: feito para outra cópia de {fonte} (SHA-256 {str(h)[:12]}…, fornecida {atual[:12]}…)'
+                (rel['avisos'] if aceitar else rel['erros']).append(msg)
+                cont['divergentes'] += 1
+            else:
+                cont['conferidas'] += 1
+    rel['proveniencia'] = cont

@@ -1,5 +1,54 @@
 # Changelog
 
+## 2.1.0 — 2026-12-11 — audit fixes, fonts, textures, patches, CI
+
+This version follows an external audit of 2.0.1. Each point was confirmed in the code with a test that failed before
+the fix. The repository is now described as a technical reference plus an optional toolkit.
+
+### Fixed
+- **Control codes** are parsed as a tree: each branch of a condition or choice is checked with what it holds
+  (substitutions, waits, printf, speakers, nested codes, unknown markers). `$?s(Olá $_0,Olá $_1)` → `$?s(Olá,Olá)`
+  is now an error, and so is moving a substitution to another branch. Speakers, choices and waits keep their order on
+  each page.
+- **Cartridge check**: a failed `rom.verificar` blocked nothing. Now `ok` must be true, or nothing is delivered and the
+  exit code is 1.
+- **Delivery** is all or nothing: build in a temporary folder, verify, write the report, then move the folder and the
+  cartridge into place. Refused: an existing cartridge, a cartridge inside the output folder or equal to a source. No
+  partial output and no success report after a failure.
+- **SMDH**: the translated HOME-menu title now goes into the rebuilt cartridge (it was only in `extras/`), and every
+  ExeFS member hash is verified.
+- **Sources and DLC**: a source given explicitly that does not exist is an error; a DLC manifest that names another
+  source is an error; contents read from a folder without a manifest are labelled `extraido_nao_verificado`; the DLC
+  statistics are computed after the contents were read (they could be empty before).
+- **Empty texts**: untranslated, fuzzy and `<!empty>` are counted apart; `<!empty>` is refused in formats that cannot
+  hold an empty text. TSV: UTF-16, line breaks inside quoted cells, line numbers in errors.
+- **check-code** says how many entries it validated and ignored, and why; with none validated it exits 1.
+- **IPS**: strict reader (header, `EOF`, truncation, RLE, offsets, data after `EOF`, expected size); the writer never
+  starts a record at `0x454F46` and splits at 65,535 bytes.
+- **`--variants`**: only `BASE` and `UPDATE_1_1`; unknown names, an empty list and `UPDATE_1_1` without the update are
+  errors; the report says whether the choice was automatic.
+- **Executable**: before writing, a pointer word inside another changed region, inside referenced text, or inside a
+  protected u16 table field is an error; after writing, every byte outside the changed areas is compared.
+- **Publication audit** follows git: tracked (also when `.gitignore` names them), staged and untracked files;
+  extensions in any case; fonts, backups, keys and credentials by name. It lists, and never deletes.
+
+### Added
+- `mm4kit/fonte.py` + `mm4.py font-info`, `font-add`: BCFNT reading, glyph export, redraw, adding glyphs in new sheets
+  (indices never move), read back and compared. Glyphs come from the user.
+- `mm4.py check-width`: width in pixels per line from the font's CWDH, skipping control codes.
+- `mm4kit/textura.py`, `mm4kit/pica.py` + `mm4.py texture-export`, `texture-import`: F3XT, BCLIM, CGFX; every PICA200
+  format decoded, direct formats encoded; ETC1 decode only.
+- `mm4kit/patch.py` + `mm4.py patch-make`, `patch-apply`: BPS and VCDIFF per file (the module of the Metal Max 2
+  Reloaded toolkit, same author and license, copied with its tests).
+- Optional provenance by hash (`source_sha256`, `X-Source-SHA256`, `.source.json`).
+- Tests: `teste_consolidacao.py`, `teste_fontes_texturas.py`, `teste_patches.py`, `teste_repositorio.py`; GitHub
+  Actions on Windows and Linux.
+- Docs: [TOOLS_MAP.md](docs/TOOLS_MAP.md), [MODULES.md](docs/MODULES.md) (examples run by the tests), purpose
+  statement, credits (maintainer and AI assistance), and the limits of the coverage proof stated.
+
+### Not changed
+- Everything that worked in 2.0.1 still works the same way: the full real build gives the same results.
+
 ## 2.0.1 — 2026-12-11 — license
 
 ### Added

@@ -1,8 +1,22 @@
 # Fonts and graphics
 
-Status: **documented**. The kit does not edit fonts or textures yet ([ROADMAP.md](ROADMAP.md)). This page lists
-what a translation must change and the facts needed to do it. Bring your **own** font and art. This repository ships
+Status: **implemented and technically validated** since 2.1.0 (`mm4kit/fonte.py`, `mm4kit/textura.py`,
+`mm4kit/pica.py`; examples in [MODULES.md](MODULES.md)). The method was confirmed in gameplay in the Brazilian
+Portuguese build; the kit's own output was tested technically. Bring your **own** glyphs and art. This repository ships
 none (not ours, and not the game's).
+
+```powershell
+python -X utf8 -B tools/mm4.py font-info romfs\font_main.bcfnt                 # what the font has and lacks
+python -X utf8 -B tools/mm4.py font-add romfs\font_main.bcfnt my_glyphs\ new\font_main.bcfnt --metrics=widths.tsv
+python -X utf8 -B tools/mm4.py check-width new\font_main.bcfnt my_translation\ [--max=300]
+python -X utf8 -B tools/mm4.py texture-export title.tex title.png
+python -X utf8 -B tools/mm4.py texture-import title.tex title_translated.png new\title.tex
+```
+
+`font-add` takes one PNG per character, the size of a cell, named by its code (`U+00E1.png`). Transparency is the
+ink; a PNG without transparency is read by brightness (white = ink). New characters are added in new sheets; a
+character that already exists is redrawn in place. The new font is read back and compared before it is written.
+Put the new font in the LayeredFS `romfs/` folder of your build, or rebuild the cartridge with it.
 
 ## Fonts (`*.bcfnt` at the RomFS root, CFNT version 3)
 
@@ -40,8 +54,9 @@ and `data/texturas_com_texto.tsv`.
 
 | Container | Where | Notes |
 |---|---|---|
-| F3XT (`.f3xt`, inside `.arc`/`.bcres` and `map/tex/pack`) | UI, title, menus | header + raw texture. Directly writable formats: 0 RGBA8, 1 RGB8, 4 RGBA4, in 8×8 Morton tiles. ETC1/ETC1A4 need an encoder |
-| CGFX (`.bcres`) | 3D scenes | textures inside the CGFX dictionary |
+| F3XT (`.tex`, inside `.arc` and `map/tex/pack`) | UI, title, menus | 24-byte header + texture in 8×8 Morton tiles. Every direct format is writable; ETC1/ETC1A4 decode only |
+| BCLIM (inside `.arc`, manual) | layouts, manual screenshots | texture + 0x28-byte footer; its own format numbering, converted by the kit |
+| CGFX (`.bcres`, `.bctex`) | 3D scenes | textures inside the CGFX dictionary; mipmaps rebuilt by 2×2 average |
 | `map/tex/pack` | 6,879 map/HUD textures | entries addressed by CRC32 of the name; each LZ-compressed. `mm4kit/pack.py` replaces entries |
 
 Rules that kept the Brazilian Portuguese art consistent:
@@ -53,4 +68,5 @@ Rules that kept the Brazilian Portuguese art consistent:
 ## The electronic manual
 
 Text is in the CLYT layouts and is handled by the kit ([REINSERTION.md](REINSERTION.md)). Its images (screenshots with
-Japanese UI) are BCLIM textures inside the same `.arc` packages. They are not edited by the kit.
+Japanese UI) are BCLIM textures inside the same `.arc` packages: `texture-export`/`texture-import` work on them once
+extracted; putting them back into the package is up to you (`mm4kit/manual.py` has the darc reader and writer).
