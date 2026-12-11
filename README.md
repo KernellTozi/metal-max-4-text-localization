@@ -111,11 +111,21 @@ policies: [docs/REINSERTION.md](docs/REINSERTION.md).
 4. **The fonts have no accented letters**: add glyphs before testing ([docs/FONTS_AND_GRAPHICS.md](docs/FONTS_AND_GRAPHICS.md)).
 5. With Update 1.1 installed, the game uses the **update's** `.code`, scripts and 9 text files: build both variants.
 
+## License
+
+| Part | License |
+|---|---|
+| Code and tools (`tools/`, including `tools/mm4kit/`, `tools/mm4doc/` and `tools/testes/`) | [MIT](LICENSE) |
+| Documentation (`*.md`, `docs/`) and research data (`data/`) | [CC BY 4.0](docs/LICENSE-DOCS.md) |
+
+**These licenses cover only the work written for this project.** *Metal Max 4* and everything in it (program, text,
+graphics, fonts, videos, music) belong to KADOKAWA / Enterbrain and their licensors. Nothing here grants any right
+over that material. Third-party tools mentioned in the docs (emulators, FFmpeg, MoflexTool, Whisper, fonts) have
+their own licenses and are not distributed here.
+
 ## Credits and legal
 
 - Research and tools: the Metal Max 4 Brazilian Portuguese fan-translation project.
 - Inspiration and `.pot` conventions (`{END TEXTBOX}`, `<!empty>`): the *mm3-script* repository by **Metal Dreamers**.
-- License: not yet defined. Until a license file is added, all rights are reserved by the authors. Third-party tools
-  mentioned in the docs (emulators, FFmpeg, MoflexTool, Whisper, fonts) have their own licenses and are not distributed here.
 - *Metal Max* is a trademark of KADOKAWA / Enterbrain. This is a non-commercial fan work with no affiliation with the
   rights holders. No game data, text or assets are distributed here.

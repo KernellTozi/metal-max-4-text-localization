@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-11 — license
+
+### Added
+- `LICENSE` (MIT) for the code and tools, and [docs/LICENSE-DOCS.md](docs/LICENSE-DOCS.md) (CC BY 4.0) for the
+  documentation and research data. The game and its contents are not covered. Until 2.0.0 the license was undefined.
+
 ## 2.0.0 — 2026-12-11 — from documentation to a translation toolkit
 
 This version follows an external audit of 1.0. Each point was checked against the code and the data before changing
