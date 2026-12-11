@@ -6,15 +6,18 @@
    em 4 bytes no meio do arquivo, tenta descomprimir e varre o resultado.
 3. Executável: procura também strings UTF-16LE e Shift-JIS plausíveis (o passo 2 só procura UTF-8 nele).
 Só conta texto japonês plausível (JIS, com kana; ver formatos.texto_plausivel).
-Saída: saida/verificacao/profunda.json (+ achados.tsv se houver)
+Uso: python -X utf8 -B 07_verificacao_profunda.py [opções das fontes, ver 01]
+     python -X utf8 -B 07_verificacao_profunda.py --montagem=<pasta> [--rom=<.3ds>] --saida=<nome>   (montagem traduzida)
+Saída: saida/verificacao[_<nome>]/profunda.json e achados.tsv (sempre regravados; achados.tsv pode ter só o cabeçalho)
 """
 import csv, json, re, struct, sys, collections, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from mm4doc.fontes import Fontes
+from mm4doc.fontes import Fontes, FontesMontagem
 from mm4doc import conteiner as C, varredura as V, formatos as F
 
-SAI = Path(__file__).resolve().parents[1] / 'saida/verificacao'
+OPC = {a.split('=', 1)[0]: a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--') and '=' in a}
+SAI = Path(__file__).resolve().parents[1] / 'saida' / ('verificacao_' + OPC['--saida'] if '--saida' in OPC else 'verificacao')
 SAI.mkdir(parents=True, exist_ok=True)
 MIDIA = {'bcwav', 'moflex', 'bcsar'}
 # formatos de recurso com estrutura conhecida (modelo, textura, colisão, animação, fonte, shader): sem blocos LZ internos
@@ -45,7 +48,8 @@ def descomprimir(b, o):
 def main():
     t0 = time.time()
     achados, stats = [], collections.Counter()
-    for it in Fontes().itens(incluir_sistema=False):
+    fontes = FontesMontagem(OPC['--montagem'], OPC.get('--rom')) if '--montagem' in OPC else Fontes(sys.argv[1:])
+    for it in fontes.itens(incluir_sistema=False):
         c = it.caminho
         e = c.rsplit('.', 1)[-1].lower() if '.' in c.rsplit('/', 1)[-1] else ''
         b = it.bytes()
@@ -92,13 +96,12 @@ def main():
             stats['blocos embutidos descomprimidos'] += 1
             for cod, oo, t in bons(d, utf16=True):
                 achados.append(dict(origem=it.origem, arquivo=c, onde=f'bloco@0x{o:X}/{cod}@0x{oo:X}', texto=t[:80]))
-    res = dict(segundos=round(time.time() - t0), estatisticas=stats, achados=len(achados),
+    res = dict(fontes=fontes.resumo_fontes(), segundos=round(time.time() - t0), estatisticas=stats, achados=len(achados),
                achados_por_arquivo=collections.Counter(a['arquivo'] for a in achados).most_common(40))
     (SAI / 'profunda.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
-    if achados:
-        with (SAI / 'achados.tsv').open('w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=list(achados[0]), delimiter='\t', lineterminator='\n')
-            w.writeheader(); w.writerows(achados)
+    with (SAI / 'achados.tsv').open('w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=['origem', 'arquivo', 'onde', 'texto'], delimiter='\t', lineterminator='\n')
+        w.writeheader(); w.writerows(achados)
     print(json.dumps(res, ensure_ascii=False, indent=1)[:4000])
 
 

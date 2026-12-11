@@ -1,0 +1,79 @@
+# Never commit game data, extracted files, builds or private material.
+# Game images and containers
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.app
+*.tmd
+*.tik
+*.nds
+*.bin
+*.code
+code.ips
+*.ips
+*.bps
+*.xdelta
+*.vcdiff
+# Extracted resources (formats of the game)
+*.msg
+*.nam
+*.arr
+*.set
+*.nut
+*.bcfnt
+*.bclim
+*.bcma
+*.bclyt
+*.darc
+*.arc
+*.cgfx
+*.bcmdl
+*.bctex
+*.f3xt
+*.moflex
+*.bcwav
+*.bcstm
+*.bcsar
+*.mp4
+*.wav
+*.ogg
+# Extraction and build folders
+romfs/
+exefs/
+saida/
+output/
+build/
+layeredfs/
+luma/
+originals/
+dlc_romfs/
+inventario_texturas/
+# Japanese text and translations (generated locally from your own copy)
+*.po
+*.pot
+*.mo
+locale/
+locale_tecnico/
+textos_jp/
+# Saves, backups, archives, temporary files
+*.sav
+*.bak
+*.zip
+*.7z
+*.rar
+*.tmp
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv*/
+.DS_Store
+Thumbs.db
+desktop.ini
+# Secrets
+*.key
+*.pem
+.env
+seeddb.bin
+aes_keys.txt

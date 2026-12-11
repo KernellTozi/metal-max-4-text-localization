@@ -9,31 +9,39 @@ executavel	base	exefs/.code	0x001CE8	7400	substituido_pela_1.1	60	1	1				73b1137
 executavel	base	exefs/.code	0x0026C3	9923	substituido_pela_1.1	40	1	1				f9c551e23c53
 executavel	base	exefs/.code	0x0026EC	9964	substituido_pela_1.1	39	1	1				99f03249ed83
 executavel	base	exefs/.code	0x00272C	10028	substituido_pela_1.1	48	1	1				d6a74531c445
+executavel	base	exefs/.code	0x002A5C	10844	substituido_pela_1.1	33	1	1				0c92fc167acd
 executavel	base	exefs/.code	0x002A8C	10892	substituido_pela_1.1	48	1	1				d4fa89cebdbd
 executavel	base	exefs/.code	0x002AC0	10944	substituido_pela_1.1	51	1	1				46396b7fec4a
 executavel	base	exefs/.code	0x0033AC	13228	substituido_pela_1.1	56	1	2				1dfd1e97c649
+executavel	base	exefs/.code	0x0038D8	14552	substituido_pela_1.1	39	1	1				d9f11d38a11a
 executavel	base	exefs/.code	0x003900	14592	substituido_pela_1.1	35	1	1	%s			65fe91d60ff8
 executavel	base	exefs/.code	0x005998	22936	substituido_pela_1.1	27	1	1				8dc262e895d5
+executavel	base	exefs/.code	0x0060E0	24800	substituido_pela_1.1	6	1	1				501451d6eb67
 executavel	base	exefs/.code	0x0060E8	24808	substituido_pela_1.1	12	1	1				8266010dc7aa
 executavel	base	exefs/.code	0x006108	24840	substituido_pela_1.1	36	1	1				0b28d406cc64
 executavel	base	exefs/.code	0x006640	26176	substituido_pela_1.1	33	1	1				7060460c5e81
 executavel	base	exefs/.code	0x006664	26212	substituido_pela_1.1	54	1	1				06fe611a5f2d
 executavel	base	exefs/.code	0x00669C	26268	substituido_pela_1.1	54	1	1				949cab675f1d
+executavel	base	exefs/.code	0x006958	26968	substituido_pela_1.1	18	1	1				07a08a93fae3
 executavel	base	exefs/.code	0x00696C	26988	substituido_pela_1.1	27	1	1				63c266ac5ab5
 executavel	base	exefs/.code	0x0098BC	39100	substituido_pela_1.1	57	1	1				9921ebaf97e8
 executavel	base	exefs/.code	0x0098F8	39160	substituido_pela_1.1	36	1	1				1ba6f8c6d0a9
 executavel	base	exefs/.code	0x009920	39200	substituido_pela_1.1	39	1	1				61f0092d3a48
 executavel	base	exefs/.code	0x009948	39240	substituido_pela_1.1	48	1	1				e6aa235b7934
+executavel	base	exefs/.code	0x0105A8	66984	substituido_pela_1.1	6	1	1				501451d6eb67
 executavel	base	exefs/.code	0x0105B0	66992	substituido_pela_1.1	12	1	1				8266010dc7aa
+executavel	base	exefs/.code	0x022638	140856	substituido_pela_1.1	15	1	1				0c2537e798bd
 executavel	base	exefs/.code	0x022648	140872	substituido_pela_1.1	15	1	1				47619e70834d
 executavel	base	exefs/.code	0x031C0C	203788	substituido_pela_1.1	20	1	1	%s			92b42737d9b0
 executavel	base	exefs/.code	0x03DAF0	252656	substituido_pela_1.1	18	1	1				eab2acf9b4d4
 executavel	base	exefs/.code	0x03DB04	252676	substituido_pela_1.1	15	1	1				730167d9a29e
+executavel	base	exefs/.code	0x03DB24	252708	substituido_pela_1.1	15	1	1				64decb23c17e
 executavel	base	exefs/.code	0x03DB34	252724	substituido_pela_1.1	15	1	1				86ae1d45f3ac
 executavel	base	exefs/.code	0x03DB44	252740	substituido_pela_1.1	15	1	1				4ac4dee6d453
 executavel	base	exefs/.code	0x03E8C0	256192	substituido_pela_1.1	24	1	1				353eeb5393ee
 executavel	base	exefs/.code	0x03E8DC	256220	substituido_pela_1.1	15	1	1				adcf15f42e18
 executavel	base	exefs/.code	0x03E8EC	256236	substituido_pela_1.1	15	1	1				d024255d1ea3
+executavel	base	exefs/.code	0x03ED28	257320	substituido_pela_1.1	15	1	1				eaf00acebab4
 executavel	base	exefs/.code	0x03ED38	257336	substituido_pela_1.1	18	1	1				f5cb1adb88a9
 executavel	base	exefs/.code	0x03ED4C	257356	substituido_pela_1.1	21	1	1				44879cd9b41c
 executavel	base	exefs/.code	0x03ED64	257380	substituido_pela_1.1	24	1	1				23abc2b54b96
@@ -43,6 +51,11 @@ executavel	base	exefs/.code	0x03EDA8	257448	substituido_pela_1.1	12	1	1				15b76
 executavel	base	exefs/.code	0x03EDB8	257464	substituido_pela_1.1	12	1	1				3f8f94dec9db
 executavel	base	exefs/.code	0x03EDC8	257480	substituido_pela_1.1	12	1	1				c62674d17559
 executavel	base	exefs/.code	0x03EDD8	257496	substituido_pela_1.1	24	1	1				5fbf928b62a0
+executavel	base	exefs/.code	0x03F8C8	260296	substituido_pela_1.1	6	1	1				185057c38d21
+executavel	base	exefs/.code	0x03F8D8	260312	substituido_pela_1.1	10	1	1				82f97266c500
+executavel	base	exefs/.code	0x03F8E8	260328	substituido_pela_1.1	10	1	1				2ee9fee1417c
+executavel	base	exefs/.code	0x03F8F8	260344	substituido_pela_1.1	19	1	1				0bd410959297
+executavel	base	exefs/.code	0x03FE48	261704	substituido_pela_1.1	31	1	1				bd3ae40b2ccf
 executavel	base	exefs/.code	0x040844	264260	substituido_pela_1.1	9	1	1				90b6079a31a6
 executavel	base	exefs/.code	0x040854	264276	substituido_pela_1.1	9	1	1				bafd0d5b2867
 executavel	base	exefs/.code	0x040C98	265368	substituido_pela_1.1	21	1	1				0c4be46874c6
@@ -51,7 +64,10 @@ executavel	base	exefs/.code	0x040CBC	265404	substituido_pela_1.1	12	1	1				ec39d
 executavel	base	exefs/.code	0x040CE4	265444	substituido_pela_1.1	13	1	1	%s %d			5e3825443429
 executavel	base	exefs/.code	0x040CF8	265464	substituido_pela_1.1	16	1	1	%d %s			717b96a23233
 executavel	base	exefs/.code	0x040D0C	265484	substituido_pela_1.1	30	1	1				1b2cfed67e96
+executavel	base	exefs/.code	0x040D30	265520	substituido_pela_1.1	27	1	1				9e0eeb3dba63
+executavel	base	exefs/.code	0x043908	276744	substituido_pela_1.1	21	1	1				54f4a32bb51e
 executavel	base	exefs/.code	0x043920	276768	substituido_pela_1.1	12	1	1				3a34db4c6bf7
+executavel	base	exefs/.code	0x0493E4	300004	substituido_pela_1.1	16	1	1	%u			469751f4a29a
 executavel	base	exefs/.code	0x04FD68	327016	substituido_pela_1.1	27	1	1				8dc262e895d5
 executavel	base	exefs/.code	0x050274	328308	substituido_pela_1.1	12	1	1				468b0b2ed70e
 executavel	base	exefs/.code	0x05551C	349468	substituido_pela_1.1	6	1	1				17b500293e98
@@ -61,26 +77,38 @@ executavel	base	exefs/.code	0x069F50	434000	substituido_pela_1.1	24	1	1				cf3ba
 executavel	base	exefs/.code	0x07D530	513328	substituido_pela_1.1	6	1	1				80ebbe7edf74
 executavel	base	exefs/.code	0x07D538	513336	substituido_pela_1.1	6	1	1				eedb8cb0926b
 executavel	base	exefs/.code	0x08C4CC	574668	substituido_pela_1.1	6	1	1				75e9dd8f7631
+executavel	base	exefs/.code	0x08C6C8	575176	substituido_pela_1.1	6	1	1				1a2e920ba7c6
 executavel	base	exefs/.code	0x08C6D0	575184	substituido_pela_1.1	15	1	1				7878943fcbf0
 executavel	base	exefs/.code	0x0D3258	864856	substituido_pela_1.1	6	1	1	%s			903109703357
 executavel	base	exefs/.code	0x0D3260	864864	substituido_pela_1.1	6	1	1				501451d6eb67
 executavel	base	exefs/.code	0x0D3268	864872	substituido_pela_1.1	12	1	1				a1dc68ffeb67
 executavel	base	exefs/.code	0x0D39C4	866756	substituido_pela_1.1	6	1	1				501451d6eb67
+executavel	base	exefs/.code	0x0D9674	890484	substituido_pela_1.1	15	1	1				d05def6ed7b5
+executavel	base	exefs/.code	0x0DA414	893972	substituido_pela_1.1	15	1	1				d05def6ed7b5
 executavel	base	exefs/.code	0x0DFB04	916228	substituido_pela_1.1	6	1	1				9ee9e5ad9395
+executavel	base	exefs/.code	0x0DFB28	916264	substituido_pela_1.1	15	1	1				03bcb8aab00c
+executavel	base	exefs/.code	0x0E2480	926848	substituido_pela_1.1	37	1	1				c88922f31359
 executavel	base	exefs/.code	0x0FD524	1037604	substituido_pela_1.1	15	1	1	%d %% %d %%			11f34d1541cf
+executavel	base	exefs/.code	0x1017B8	1054648	substituido_pela_1.1	6	1	1				1a2e920ba7c6
 executavel	base	exefs/.code	0x107540	1078592	substituido_pela_1.1	12	1	1				57a1ac471ebe
 executavel	base	exefs/.code	0x107550	1078608	substituido_pela_1.1	15	1	1				d41ab3fb5e44
+executavel	base	exefs/.code	0x10914C	1085772	substituido_pela_1.1	24	1	1				8309b1a75d19
 executavel	base	exefs/.code	0x10916C	1085804	substituido_pela_1.1	38	1	1				3ba427fdda2b
 executavel	base	exefs/.code	0x109198	1085848	substituido_pela_1.1	41	1	1				6992a62251f3
 executavel	base	exefs/.code	0x1091C4	1085892	substituido_pela_1.1	44	1	1				e06302ab7472
+executavel	base	exefs/.code	0x10CDBC	1101244	substituido_pela_1.1	14	1	1	%s %s			ee9ccae7ee90
 executavel	base	exefs/.code	0x111368	1119080	substituido_pela_1.1	9	1	1				e80c9408bd81
 executavel	base	exefs/.code	0x111824	1120292	substituido_pela_1.1	54	1	1				b317813447f6
+executavel	base	exefs/.code	0x1164B4	1139892	substituido_pela_1.1	13	1	1	%d			e7d47179ddbf
+executavel	base	exefs/.code	0x11D208	1167880	substituido_pela_1.1	12	1	1				a3f824881d25
 executavel	base	exefs/.code	0x121CF8	1187064	substituido_pela_1.1	6	1	1				583066c0e658
 executavel	base	exefs/.code	0x124CAC	1199276	substituido_pela_1.1	13	1	1	%d			b38c66c59365
 executavel	base	exefs/.code	0x12AEF8	1224440	substituido_pela_1.1	49	1	2				5797743acac5
 executavel	base	exefs/.code	0x12D478	1234040	substituido_pela_1.1	21	1	1				54f4a32bb51e
 executavel	base	exefs/.code	0x12D490	1234064	substituido_pela_1.1	12	1	1				3a34db4c6bf7
 executavel	base	exefs/.code	0x138B88	1280904	substituido_pela_1.1	8	1	1	%s			5b16cd1c8972
+executavel	base	exefs/.code	0x1444E8	1328360	substituido_pela_1.1	52	1	2	%s			55ec39d2e117
+executavel	base	exefs/.code	0x147DFC	1342972	substituido_pela_1.1	12	1	1				b3085a2dbe76
 executavel	base	exefs/.code	0x147E0C	1342988	substituido_pela_1.1	9	1	1				dfb5bd90eac8
 executavel	base	exefs/.code	0x147E18	1343000	substituido_pela_1.1	15	1	1				8d5ea4070479
 executavel	base	exefs/.code	0x147E28	1343016	substituido_pela_1.1	15	1	1				c97477a743a5
@@ -88,14 +116,20 @@ executavel	base	exefs/.code	0x147E38	1343032	substituido_pela_1.1	12	1	1				e611
 executavel	base	exefs/.code	0x147E48	1343048	substituido_pela_1.1	18	1	1				2ff0fa03c79f
 executavel	base	exefs/.code	0x147E5C	1343068	substituido_pela_1.1	12	1	1				a2fa0c25476e
 executavel	base	exefs/.code	0x147E6C	1343084	substituido_pela_1.1	24	1	1				221f9d78eec2
+executavel	base	exefs/.code	0x149FB4	1351604	substituido_pela_1.1	44	1	1				556549eec4b9
 executavel	base	exefs/.code	0x149FE8	1351656	substituido_pela_1.1	41	1	1				2d9d249297ad
 executavel	base	exefs/.code	0x189A00	1612288	substituido_pela_1.1	23	1	1	%s			ab4e10eb0389
 executavel	base	exefs/.code	0x18A22A	1614378	substituido_pela_1.1	14	1	1				7037636b0afd
+executavel	base	exefs/.code	0x18A7FC	1615868	substituido_pela_1.1	6	1	1				2710ee460ff2
 executavel	base	exefs/.code	0x192A8C	1649292	substituido_pela_1.1	24	1	1				8e234d16bdf9
 executavel	base	exefs/.code	0x192AA8	1649320	substituido_pela_1.1	27	1	1				8369da9f69fe
 executavel	base	exefs/.code	0x192AC4	1649348	substituido_pela_1.1	34	1	1				b15b0f497f62
+executavel	base	exefs/.code	0x193B08	1653512	substituido_pela_1.1	6	1	1				cb1df6076593
+executavel	base	exefs/.code	0x1942B0	1655472	substituido_pela_1.1	6	1	1				cb1df6076593
 executavel	base	exefs/.code	0x195110	1659152	substituido_pela_1.1	12	1	1				b31743889359
 executavel	base	exefs/.code	0x195120	1659168	substituido_pela_1.1	15	1	1				8b928ede41e8
+executavel	base	exefs/.code	0x197F08	1670920	substituido_pela_1.1	6	1	1				cb1df6076593
+executavel	base	exefs/.code	0x19F900	1702144	substituido_pela_1.1	12	1	1				50ed39693e05
 executavel	base	exefs/.code	0x1AC0D0	1753296	substituido_pela_1.1	3	1	1				922e29438e8d
 executavel	base	exefs/.code	0x1AC0D4	1753300	substituido_pela_1.1	5	1	1	%d			7271bc460318
 executavel	base	exefs/.code	0x1AC0DC	1753308	substituido_pela_1.1	3	1	1				2c87a2d63adf
@@ -105,6 +139,7 @@ executavel	base	exefs/.code	0x1AC0FC	1753340	substituido_pela_1.1	5	1	1	%d			ade
 executavel	base	exefs/.code	0x1AC104	1753348	substituido_pela_1.1	6	1	1				9bc22abd0c91
 executavel	base	exefs/.code	0x1AC10C	1753356	substituido_pela_1.1	8	1	1	%d			7e3ffd821691
 executavel	base	exefs/.code	0x1AC118	1753368	substituido_pela_1.1	14	1	1	%d			4a5d1cbdb360
+executavel	base	exefs/.code	0x1AE1C8	1761736	substituido_pela_1.1	6	1	1	%d			fa15df6004cb
 executavel	base	exefs/.code	0x1AE1D4	1761748	substituido_pela_1.1	9	1	1				04ef2bb10cd4
 executavel	base	exefs/.code	0x1AE1E0	1761760	substituido_pela_1.1	9	1	1				a443691ebd8d
 executavel	base	exefs/.code	0x1AE1F0	1761776	substituido_pela_1.1	9	1	1				1abf53a80e2a
@@ -124,6 +159,8 @@ executavel	base	exefs/.code	0x1B446C	1786988	substituido_pela_1.1	27	1	1				f691
 executavel	base	exefs/.code	0x1B4488	1787016	substituido_pela_1.1	33	1	1				5e6931e9aa23
 executavel	base	exefs/.code	0x1B6058	1794136	substituido_pela_1.1	6	1	1				eedb8cb0926b
 executavel	base	exefs/.code	0x1B6060	1794144	substituido_pela_1.1	6	1	1				80ebbe7edf74
+executavel	base	exefs/.code	0x20E21C	2155036	substituido_pela_1.1	6	1	1				501451d6eb67
+executavel	base	exefs/.code	0x24620C	2384396	substituido_pela_1.1	106	1	3				170e82149b4a
 executavel	base	exefs/.code	0x246278	2384504	substituido_pela_1.1	100	1	3				d05b07574403
 executavel	base	exefs/.code	0x2462E0	2384608	substituido_pela_1.1	124	1	3				c605357c194b
 executavel	base	exefs/.code	0x246360	2384736	substituido_pela_1.1	71	1	2				a126726a920b
@@ -154,12 +191,17 @@ executavel	base	exefs/.code	0x24B6C8	2406088	substituido_pela_1.1	75	1	1				0aa4
 executavel	base	exefs/.code	0x24B838	2406456	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24BEBC	2408124	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24C1AC	2408876	substituido_pela_1.1	69	1	1				4ff911727523
+executavel	base	exefs/.code	0x24C200	2408960	substituido_pela_1.1	69	1	1				4ff911727523
+executavel	base	exefs/.code	0x24C248	2409032	substituido_pela_1.1	69	1	1				4ff911727523
+executavel	base	exefs/.code	0x24C294	2409108	substituido_pela_1.1	69	1	1				4ff911727523
+executavel	base	exefs/.code	0x24C2DC	2409180	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24C32C	2409260	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24C374	2409332	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24C6A8	2410152	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24C724	2410276	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x24CDA0	2411936	substituido_pela_1.1	20	1	1	%s			92b42737d9b0
 executavel	base	exefs/.code	0x24EADC	2419420	substituido_pela_1.1	69	1	1				4ff911727523
+executavel	base	exefs/.code	0x262014	2498580	substituido_pela_1.1	69	1	1				4ff911727523
 executavel	base	exefs/.code	0x2777A8	2586536	substituido_pela_1.1	27	1	1				ef147d283ff7
 executavel	base	exefs/.code	0x2777C4	2586564	substituido_pela_1.1	27	1	1				3f9c854e7784
 executavel	base	exefs/.code	0x2777E0	2586592	substituido_pela_1.1	24	1	1				77d78085d96d
@@ -56133,31 +56175,39 @@ executavel	update	exefs/.code	0x001E34	7732	sim	60	1	1				73b11376a71f
 executavel	update	exefs/.code	0x00280F	10255	sim	40	1	1				f9c551e23c53
 executavel	update	exefs/.code	0x002838	10296	sim	39	1	1				99f03249ed83
 executavel	update	exefs/.code	0x002878	10360	sim	48	1	1				d6a74531c445
+executavel	update	exefs/.code	0x002BA8	11176	sim	33	1	1				0c92fc167acd
 executavel	update	exefs/.code	0x002BD8	11224	sim	48	1	1				d4fa89cebdbd
 executavel	update	exefs/.code	0x002C0C	11276	sim	51	1	1				46396b7fec4a
 executavel	update	exefs/.code	0x0034F8	13560	sim	56	1	2				1dfd1e97c649
+executavel	update	exefs/.code	0x003A24	14884	sim	39	1	1				d9f11d38a11a
 executavel	update	exefs/.code	0x003A4C	14924	sim	35	1	1	%s			65fe91d60ff8
 executavel	update	exefs/.code	0x005BB4	23476	sim	27	1	1				8dc262e895d5
+executavel	update	exefs/.code	0x0062FC	25340	sim	6	1	1				501451d6eb67
 executavel	update	exefs/.code	0x006304	25348	sim	12	1	1				8266010dc7aa
 executavel	update	exefs/.code	0x006324	25380	sim	36	1	1				0b28d406cc64
 executavel	update	exefs/.code	0x00685C	26716	sim	33	1	1				7060460c5e81
 executavel	update	exefs/.code	0x006880	26752	sim	54	1	1				06fe611a5f2d
 executavel	update	exefs/.code	0x0068B8	26808	sim	54	1	1				949cab675f1d
+executavel	update	exefs/.code	0x006B74	27508	sim	18	1	1				07a08a93fae3
 executavel	update	exefs/.code	0x006B88	27528	sim	27	1	1				63c266ac5ab5
 executavel	update	exefs/.code	0x009AD8	39640	sim	57	1	1				9921ebaf97e8
 executavel	update	exefs/.code	0x009B14	39700	sim	36	1	1				1ba6f8c6d0a9
 executavel	update	exefs/.code	0x009B3C	39740	sim	39	1	1				61f0092d3a48
 executavel	update	exefs/.code	0x009B64	39780	sim	48	1	1				e6aa235b7934
+executavel	update	exefs/.code	0x0107F4	67572	sim	6	1	1				501451d6eb67
 executavel	update	exefs/.code	0x0107FC	67580	sim	12	1	1				8266010dc7aa
+executavel	update	exefs/.code	0x0228EC	141548	sim	15	1	1				0c2537e798bd
 executavel	update	exefs/.code	0x0228FC	141564	sim	15	1	1				47619e70834d
 executavel	update	exefs/.code	0x031FCC	204748	sim	20	1	1	%s			92b42737d9b0
 executavel	update	exefs/.code	0x03DE3C	253500	sim	18	1	1				eab2acf9b4d4
 executavel	update	exefs/.code	0x03DE50	253520	sim	15	1	1				730167d9a29e
+executavel	update	exefs/.code	0x03DE70	253552	sim	15	1	1				64decb23c17e
 executavel	update	exefs/.code	0x03DE80	253568	sim	15	1	1				86ae1d45f3ac
 executavel	update	exefs/.code	0x03DE90	253584	sim	15	1	1				4ac4dee6d453
 executavel	update	exefs/.code	0x03EC10	257040	sim	24	1	1				353eeb5393ee
 executavel	update	exefs/.code	0x03EC2C	257068	sim	15	1	1				adcf15f42e18
 executavel	update	exefs/.code	0x03EC3C	257084	sim	15	1	1				d024255d1ea3
+executavel	update	exefs/.code	0x03F078	258168	sim	15	1	1				eaf00acebab4
 executavel	update	exefs/.code	0x03F088	258184	sim	18	1	1				f5cb1adb88a9
 executavel	update	exefs/.code	0x03F09C	258204	sim	21	1	1				44879cd9b41c
 executavel	update	exefs/.code	0x03F0B4	258228	sim	24	1	1				23abc2b54b96
@@ -56167,6 +56217,11 @@ executavel	update	exefs/.code	0x03F0F8	258296	sim	12	1	1				15b76eedb6b2
 executavel	update	exefs/.code	0x03F108	258312	sim	12	1	1				3f8f94dec9db
 executavel	update	exefs/.code	0x03F118	258328	sim	12	1	1				c62674d17559
 executavel	update	exefs/.code	0x03F128	258344	sim	24	1	1				5fbf928b62a0
+executavel	update	exefs/.code	0x03FC18	261144	sim	6	1	1				185057c38d21
+executavel	update	exefs/.code	0x03FC28	261160	sim	10	1	1				82f97266c500
+executavel	update	exefs/.code	0x03FC38	261176	sim	10	1	1				2ee9fee1417c
+executavel	update	exefs/.code	0x03FC48	261192	sim	19	1	1				0bd410959297
+executavel	update	exefs/.code	0x0401A0	262560	sim	31	1	1				bd3ae40b2ccf
 executavel	update	exefs/.code	0x040B9C	265116	sim	9	1	1				90b6079a31a6
 executavel	update	exefs/.code	0x040BAC	265132	sim	9	1	1				bafd0d5b2867
 executavel	update	exefs/.code	0x040FF0	266224	sim	21	1	1				0c4be46874c6
@@ -56175,7 +56230,10 @@ executavel	update	exefs/.code	0x041014	266260	sim	12	1	1				ec39d8ad7c7e
 executavel	update	exefs/.code	0x04103C	266300	sim	13	1	1	%s %d			5e3825443429
 executavel	update	exefs/.code	0x041050	266320	sim	16	1	1	%d %s			717b96a23233
 executavel	update	exefs/.code	0x041064	266340	sim	30	1	1				1b2cfed67e96
+executavel	update	exefs/.code	0x041088	266376	sim	27	1	1				9e0eeb3dba63
+executavel	update	exefs/.code	0x043CC4	277700	sim	21	1	1				54f4a32bb51e
 executavel	update	exefs/.code	0x043CDC	277724	sim	12	1	1				3a34db4c6bf7
+executavel	update	exefs/.code	0x0497A0	300960	sim	16	1	1	%u			469751f4a29a
 executavel	update	exefs/.code	0x0501D8	328152	sim	27	1	1				8dc262e895d5
 executavel	update	exefs/.code	0x0506E4	329444	sim	12	1	1				468b0b2ed70e
 executavel	update	exefs/.code	0x05593C	350524	sim	6	1	1				17b500293e98
@@ -56185,26 +56243,38 @@ executavel	update	exefs/.code	0x06A8C4	436420	sim	24	1	1				cf3bab781511
 executavel	update	exefs/.code	0x07D904	514308	sim	6	1	1				80ebbe7edf74
 executavel	update	exefs/.code	0x07D90C	514316	sim	6	1	1				eedb8cb0926b
 executavel	update	exefs/.code	0x08C974	575860	sim	6	1	1				75e9dd8f7631
+executavel	update	exefs/.code	0x08CB70	576368	sim	6	1	1				1a2e920ba7c6
 executavel	update	exefs/.code	0x08CB78	576376	sim	15	1	1				7878943fcbf0
 executavel	update	exefs/.code	0x0D3660	865888	sim	6	1	1	%s			903109703357
 executavel	update	exefs/.code	0x0D3668	865896	sim	6	1	1				501451d6eb67
 executavel	update	exefs/.code	0x0D3670	865904	sim	12	1	1				a1dc68ffeb67
 executavel	update	exefs/.code	0x0D3DCC	867788	sim	6	1	1				501451d6eb67
+executavel	update	exefs/.code	0x0D9A7C	891516	sim	15	1	1				d05def6ed7b5
+executavel	update	exefs/.code	0x0DA81C	895004	sim	15	1	1				d05def6ed7b5
 executavel	update	exefs/.code	0x0DFF80	917376	sim	6	1	1				9ee9e5ad9395
+executavel	update	exefs/.code	0x0DFFA4	917412	sim	15	1	1				03bcb8aab00c
+executavel	update	exefs/.code	0x0E28FC	927996	sim	37	1	1				c88922f31359
 executavel	update	exefs/.code	0x0FD964	1038692	sim	15	1	1	%d %% %d %%			11f34d1541cf
+executavel	update	exefs/.code	0x101BF8	1055736	sim	6	1	1				1a2e920ba7c6
 executavel	update	exefs/.code	0x107AA8	1079976	sim	12	1	1				57a1ac471ebe
 executavel	update	exefs/.code	0x107AB8	1079992	sim	15	1	1				d41ab3fb5e44
+executavel	update	exefs/.code	0x109650	1087056	sim	24	1	1				8309b1a75d19
 executavel	update	exefs/.code	0x109670	1087088	sim	38	1	1				3ba427fdda2b
 executavel	update	exefs/.code	0x10969C	1087132	sim	41	1	1				6992a62251f3
 executavel	update	exefs/.code	0x1096C8	1087176	sim	44	1	1				e06302ab7472
+executavel	update	exefs/.code	0x10D2C0	1102528	sim	14	1	1	%s %s			ee9ccae7ee90
 executavel	update	exefs/.code	0x11185C	1120348	sim	9	1	1				e80c9408bd81
 executavel	update	exefs/.code	0x111D18	1121560	sim	54	1	1				b317813447f6
+executavel	update	exefs/.code	0x1169A8	1141160	sim	13	1	1	%d			e7d47179ddbf
+executavel	update	exefs/.code	0x11D73C	1169212	sim	12	1	1				a3f824881d25
 executavel	update	exefs/.code	0x122248	1188424	sim	6	1	1				583066c0e658
 executavel	update	exefs/.code	0x124FDC	1200092	sim	13	1	1	%d			b38c66c59365
 executavel	update	exefs/.code	0x12B3DC	1225692	sim	49	1	2				5797743acac5
 executavel	update	exefs/.code	0x12D858	1235032	sim	21	1	1				54f4a32bb51e
 executavel	update	exefs/.code	0x12D870	1235056	sim	12	1	1				3a34db4c6bf7
 executavel	update	exefs/.code	0x138E38	1281592	sim	8	1	1	%s			5b16cd1c8972
+executavel	update	exefs/.code	0x1447B8	1329080	sim	52	1	2	%s			55ec39d2e117
+executavel	update	exefs/.code	0x1480CC	1343692	sim	12	1	1				b3085a2dbe76
 executavel	update	exefs/.code	0x1480DC	1343708	sim	9	1	1				dfb5bd90eac8
 executavel	update	exefs/.code	0x1480E8	1343720	sim	15	1	1				8d5ea4070479
 executavel	update	exefs/.code	0x1480F8	1343736	sim	15	1	1				c97477a743a5
@@ -56212,14 +56282,20 @@ executavel	update	exefs/.code	0x148108	1343752	sim	12	1	1				e611fc5a48cf
 executavel	update	exefs/.code	0x148118	1343768	sim	18	1	1				2ff0fa03c79f
 executavel	update	exefs/.code	0x14812C	1343788	sim	12	1	1				a2fa0c25476e
 executavel	update	exefs/.code	0x14813C	1343804	sim	24	1	1				221f9d78eec2
+executavel	update	exefs/.code	0x14A270	1352304	sim	44	1	1				556549eec4b9
 executavel	update	exefs/.code	0x14A2A4	1352356	sim	41	1	1				2d9d249297ad
 executavel	update	exefs/.code	0x18A100	1614080	sim	23	1	1	%s			ab4e10eb0389
 executavel	update	exefs/.code	0x18A92A	1616170	sim	14	1	1				7037636b0afd
+executavel	update	exefs/.code	0x18AEFC	1617660	sim	6	1	1				2710ee460ff2
 executavel	update	exefs/.code	0x1931D4	1651156	sim	24	1	1				8e234d16bdf9
 executavel	update	exefs/.code	0x1931F0	1651184	sim	27	1	1				8369da9f69fe
 executavel	update	exefs/.code	0x19320C	1651212	sim	34	1	1				b15b0f497f62
+executavel	update	exefs/.code	0x194250	1655376	sim	6	1	1				cb1df6076593
+executavel	update	exefs/.code	0x1949F8	1657336	sim	6	1	1				cb1df6076593
 executavel	update	exefs/.code	0x195858	1661016	sim	12	1	1				b31743889359
 executavel	update	exefs/.code	0x195868	1661032	sim	15	1	1				8b928ede41e8
+executavel	update	exefs/.code	0x198650	1672784	sim	6	1	1				cb1df6076593
+executavel	update	exefs/.code	0x1A0048	1704008	sim	12	1	1				50ed39693e05
 executavel	update	exefs/.code	0x1AC860	1755232	sim	3	1	1				922e29438e8d
 executavel	update	exefs/.code	0x1AC864	1755236	sim	5	1	1	%d			7271bc460318
 executavel	update	exefs/.code	0x1AC86C	1755244	sim	3	1	1				2c87a2d63adf
@@ -56229,6 +56305,7 @@ executavel	update	exefs/.code	0x1AC88C	1755276	sim	5	1	1	%d			adee5100d5ff
 executavel	update	exefs/.code	0x1AC894	1755284	sim	6	1	1				9bc22abd0c91
 executavel	update	exefs/.code	0x1AC89C	1755292	sim	8	1	1	%d			7e3ffd821691
 executavel	update	exefs/.code	0x1AC8A8	1755304	sim	14	1	1	%d			4a5d1cbdb360
+executavel	update	exefs/.code	0x1AE958	1763672	sim	6	1	1	%d			fa15df6004cb
 executavel	update	exefs/.code	0x1AE964	1763684	sim	9	1	1				04ef2bb10cd4
 executavel	update	exefs/.code	0x1AE970	1763696	sim	9	1	1				a443691ebd8d
 executavel	update	exefs/.code	0x1AE980	1763712	sim	9	1	1				1abf53a80e2a
@@ -56248,6 +56325,8 @@ executavel	update	exefs/.code	0x1B4BFC	1788924	sim	27	1	1				f69109be4ace
 executavel	update	exefs/.code	0x1B4C18	1788952	sim	33	1	1				5e6931e9aa23
 executavel	update	exefs/.code	0x1B67E8	1796072	sim	6	1	1				eedb8cb0926b
 executavel	update	exefs/.code	0x1B67F0	1796080	sim	6	1	1				80ebbe7edf74
+executavel	update	exefs/.code	0x20EA5C	2157148	sim	6	1	1				501451d6eb67
+executavel	update	exefs/.code	0x24720C	2388492	sim	106	1	3				170e82149b4a
 executavel	update	exefs/.code	0x247278	2388600	sim	100	1	3				d05b07574403
 executavel	update	exefs/.code	0x2472E0	2388704	sim	124	1	3				c605357c194b
 executavel	update	exefs/.code	0x247360	2388832	sim	71	1	2				a126726a920b
@@ -56278,12 +56357,17 @@ executavel	update	exefs/.code	0x24C6CC	2410188	sim	75	1	1				0aa4befd676e
 executavel	update	exefs/.code	0x24C83C	2410556	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24CEC0	2412224	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24D1B0	2412976	sim	69	1	1				4ff911727523
+executavel	update	exefs/.code	0x24D204	2413060	sim	69	1	1				4ff911727523
+executavel	update	exefs/.code	0x24D24C	2413132	sim	69	1	1				4ff911727523
+executavel	update	exefs/.code	0x24D298	2413208	sim	69	1	1				4ff911727523
+executavel	update	exefs/.code	0x24D2E0	2413280	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24D330	2413360	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24D378	2413432	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24D6AC	2414252	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24D728	2414376	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x24DDA4	2416036	sim	20	1	1	%s			92b42737d9b0
 executavel	update	exefs/.code	0x24FAE0	2423520	sim	69	1	1				4ff911727523
+executavel	update	exefs/.code	0x263018	2502680	sim	69	1	1				4ff911727523
 executavel	update	exefs/.code	0x2787C8	2590664	sim	27	1	1				ef147d283ff7
 executavel	update	exefs/.code	0x2787E4	2590692	sim	27	1	1				3f9c854e7784
 executavel	update	exefs/.code	0x278800	2590720	sim	24	1	1				77d78085d96d
@@ -62610,6 +62694,12 @@ nomes_falantes	update	xls/npc/H20/H20_OUTSI.msg	NAME@51	51	sim	24	1	1				7dd8405
 nomes_falantes	update	xls/npc/H20/H20_OUTSI.msg	NAME@76	76	sim	30	1	1				58ac44d39968
 nomes_falantes	update	xls/npc/H20/H20_OUTSI.msg	NAME@107	107	sim	15	1	1				25dc7b59a7b8
 nomes_falantes	update	xls/npc/H20/H20_OUTSI.msg	NAME@123	123	sim	30	1	1				1e5bf4d2d220
+smdh_titulo	dlc/0000	exefs/icon	japones.titulo_curto	8	sim	24	1	1				ad4f4cfcdeb1
+smdh_titulo	dlc/0000	exefs/icon	japones.titulo_longo	136	sim	49	1	2				54f01bb3486c
+smdh_titulo	dlc/0000	exefs/icon	japones.editora	392	sim	31	1	1				21d67087c5e0
+smdh_titulo	dlc/0000	exefs/icon	ingles.titulo_curto	520	sim	9	1	1				c6e81caa26be
+smdh_titulo	dlc/0000	exefs/icon	ingles.titulo_longo	648	sim	31	1	2				0aa424646fc3
+smdh_titulo	dlc/0000	exefs/icon	ingles.editora	904	sim	14	1	1				fd9cf5d161c0
 dlc_catalogo	dlc/0000	ContentInfoArchive_JPN_ja.bin	0.titulo	8	sim	10	1	1				213b9abb5d3f
 dlc_catalogo	dlc/0000	ContentInfoArchive_JPN_ja.bin	0.descricao	72	sim	16	1	1				17f2ae350dcf
 dlc_catalogo	dlc/0000	ContentInfoArchive_JPN_ja.bin	1.titulo	208	sim	21	1	1				e1e4d819fda4

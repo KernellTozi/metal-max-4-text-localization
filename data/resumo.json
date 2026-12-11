@@ -1,6 +1,66 @@
 {
- "arquivos_lidos": 9407,
- "registros": 64217,
+ "fontes": {
+  "fornecidas": {
+   "base": {
+    "arquivo": "Metal Max 4 - Gekkou no Diva (Japan).3ds",
+    "bytes": 1073741824,
+    "title_id": "00040000000AFD00",
+    "produto": "CTR-P-AX4J",
+    "sha256": "c815bff9d8a41bde58bd98a08c698ea0d7a573c06a59c0d8af1144b8ad5b697f",
+    "hash_confere": true
+   },
+   "update": {
+    "arquivo": "Metal Max 4 - Gekkou no Diva (Japan) (Update v1.1) Decrypted.cia",
+    "bytes": 3160320,
+    "title_id": "0004000E000AFD00",
+    "versao_tmd": 1056,
+    "conteudos": 1,
+    "produto": "CTR-U-AX4J",
+    "sha256": "01ae10fd86cfbdbe9f04b3bfaa4f58b5529f0346ad013d89fc43644d8c6a9c94",
+    "hash_confere": true
+   },
+   "dlc": {
+    "arquivo": "Metal Max 4 - Gekkou no Diva Patched DLC Decrypted.cia",
+    "bytes": 41312960,
+    "title_id": "0004008C000AFD00",
+    "versao_tmd": 32,
+    "conteudos": 532,
+    "sha256": "ead7ba42356285e318aa88a384cf167704a266520b6d0a06137a5943d4bf2bcf",
+    "hash_confere": true
+   },
+   "dlc_oficial": {
+    "arquivo": "Metal Max 4 - Gekkou no Diva (Japan) (DLC) Decrypted.cia",
+    "bytes": 45211200,
+    "title_id": "0004008C000AFD00",
+    "versao_tmd": 32,
+    "conteudos": 711,
+    "sha256": "820502a6f804c4bec89a9c0955cb10f890ff7203610fe518acbbda4e86849925",
+    "hash_confere": true
+   }
+  },
+  "ausentes": [],
+  "avisos": [],
+  "erros": [],
+  "dlc": {
+   "conteudos": 532,
+   "por_modo": {
+    "claro": 68,
+    "chave_fixa_igual_oficial": 440,
+    "chave_fixa_romfs_substituido": 24
+   },
+   "romfs_vazia": 0,
+   "verificacao_da_pasta_extraida": {
+    "extracao_confere": 508,
+    "romfs_sem_arquivos_pelo_manifesto": 12,
+    "extraido_verificado": 12
+   },
+   "indisponiveis": []
+  }
+ },
+ "arquivos_lidos": 9408,
+ "registros": 64307,
+ "registros_sem_candidatos": 64251,
+ "registros_que_valem_no_jogo": 57724,
  "por_categoria": {
   "creditos": {
    "arquivos": 1,
@@ -29,8 +89,8 @@
   },
   "executavel": {
    "arquivos": 2,
-   "registros": 2416,
-   "caracteres_jp": 11702
+   "registros": 2500,
+   "caracteres_jp": 12376
   },
   "listas_internas": {
    "arquivos": 7,
@@ -63,9 +123,9 @@
    "caracteres_jp": 27021
   },
   "smdh_titulo": {
-   "arquivos": 2,
-   "registros": 12,
-   "caracteres_jp": 64
+   "arquivos": 3,
+   "registros": 18,
+   "caracteres_jp": 98
   },
   "tabelas_nam": {
    "arquivos": 40,
@@ -79,15 +139,65 @@
   }
  },
  "rotulos_de_script": 27738,
+ "numeros": {
+  "arquivos_lidos_por_origem": {
+   "base": 8171,
+   "base/manual": 1,
+   "update": 32,
+   "dlc": 1204
+  },
+  "registros_total": 64307,
+  "candidatos_da_varredura": 56,
+  "registros_reais": 64251,
+  "registros_substituidos_pela_1_1": 6527,
+  "registros_que_valem": 57724,
+  "textos_unicos_que_valem": 45858,
+  "falas_ids": 26721,
+  "falas_grupos_de_texto": 26721,
+  "falas_ids_que_compartilham_texto": 0,
+  "falas_paginas": 61642,
+  "caracteres_jp_que_valem": 976803,
+  "arquivos_da_1_1_que_substituem": [
+   "exefs/.code",
+   "exefs/icon",
+   "script/C12/C12_OUTSI.nut",
+   "script/D04/D04_OUTSI.nut",
+   "script/D11/D11_INAF1.nut",
+   "script/D14/D14_NANG1.nut",
+   "script/H03/H03_ILOFT.nut",
+   "script/H14/H14_INNB1.nut",
+   "script/H16/H16_INN1F.nut",
+   "script/H25/H25_AREA.nut",
+   "script/H25/H25_IN02F.nut",
+   "script/T03/T03_INDA1.nut",
+   "script/T06/T06_INNIA.nut",
+   "script/T07/T07_IEB1F.nut",
+   "script/V05/V05_OUTSI.nut",
+   "script/V05/V05_TENTA.nut",
+   "script/W01/W01_F05.nut",
+   "script/YADO.nut",
+   "xls/data/btl_act_msg.nam",
+   "xls/data/btl_message.nam",
+   "xls/data/guide_shousai.nam",
+   "xls/data/wanted_info.nam",
+   "xls/npc/D04/D04_B104F.msg",
+   "xls/npc/D14/D14_INN01.msg",
+   "xls/npc/D18/D18_UGSK1.msg",
+   "xls/npc/H11/H11_INN1F.msg",
+   "xls/npc/H20/H20_OUTSI.msg"
+  ]
+ },
  "mudancas_1_1": {
   "novo": 1,
   "alterado": 12
  },
  "falhas_de_leitor": [],
  "cobertura": {
-  "arquivos_com_japones": 5834,
-  "jp_varredura": 1080826,
-  "jp_exportado": 1083302,
-  "arquivos_com_menos_exportado_que_achado": []
+  "arquivos_com_japones": 5835,
+  "jp_varredura": 1077555,
+  "jp_exportado": 1082536,
+  "arquivos_com_menos_exportado_que_achado": [],
+  "jp_fora_dos_registros": 0,
+  "arquivos_com_jp_fora_dos_registros": []
  }
 }

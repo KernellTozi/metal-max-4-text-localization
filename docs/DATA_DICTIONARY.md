@@ -7,7 +7,7 @@ The tools were written by a Brazilian team, so file, column and category names a
 | File | Contents |
 |---|---|
 | `mapa_de_textos.tsv` | **Text map**: one row per text, **without the text** (see columns below). 64,161 rows. |
-| `inventario_arquivos.tsv` | **File inventory**: all 9,469 files read, with size, signature, compression and scan counts. |
+| `inventario_arquivos.tsv` | **File inventory**: all 9,470 files read, with size, signature, compression and scan counts. |
 | `cobertura.tsv` | **Coverage**: for each file, Japanese characters found by the raw byte scan vs. exported by the format readers. |
 | `codigos_controle.tsv` | **Control-code census**: form, family, occurrences, entries, categories, example references. |
 | `medidas.json` | **Measurements**: max/mode/p99 of lines per page and characters per line, by category. |

@@ -3,8 +3,11 @@
 Saída (saida/inventario/):
 - arquivos.csv: um arquivo por linha (origem, caminho, tamanho, assinatura, LZ11, trechos de texto por codificação, amostra);
 - resumo_extensoes.json: contagem por origem e extensão, e quantos arquivos de cada extensão têm texto;
-- dlc_conteudos.json: os 532 conteúdos da DLC do Archive e de onde cada um foi lido.
-Uso: python -X utf8 -B 01_inventario.py
+- dlc_conteudos.json: cada conteúdo da DLC (índice, Content ID, modo de leitura, conferência da pasta extraída);
+- fontes.json: fontes fornecidas, identificação (Title ID, produto, versão, SHA-256), ausentes e conteúdos indisponíveis.
+Update e DLC são opcionais: sem elas o inventário cobre só o cartucho e o relatório diz o que faltou.
+Uso: python -X utf8 -B 01_inventario.py [--base=<.3ds>] [--update=<.cia>] [--dlc=<.cia>] [--dlc-oficial=<.cia>]
+                                         [--dlc-extraida=<pasta>] [--dlc-manifesto=<json>] [--sem-update] [--sem-dlc]
 """
 import csv, json, sys, collections, hashlib
 from pathlib import Path
@@ -21,7 +24,7 @@ def ext(c):
 
 
 def main():
-    F = Fontes(); linhas = []; resumo = collections.defaultdict(lambda: collections.Counter())
+    F = Fontes(sys.argv[1:]); linhas = []; resumo = collections.defaultdict(lambda: collections.Counter())
     for it in F.itens(incluir_sistema=True):
         b = it.bytes(); lz = ''
         d = C.lz11_descomprimir(b) if b[:1] == b'\x11' else None
@@ -41,8 +44,17 @@ def main():
     with (SAI / 'arquivos.csv').open('w', newline='', encoding='utf-8-sig') as f:
         w = csv.DictWriter(f, fieldnames=list(linhas[0])); w.writeheader(); w.writerows(linhas)
     (SAI / 'resumo_extensoes.json').write_text(json.dumps({k: dict(v) for k, v in sorted(resumo.items())}, ensure_ascii=False, indent=1), encoding='utf-8')
-    dl = [dict(indice=c['indice'], content_id=c['id'], tamanho=c['tamanho'], leitura=modo) for c, _, _, modo in F.conteudos_dlc()]
-    (SAI / 'dlc_conteudos.json').write_text(json.dumps(dict(contagem=collections.Counter(x['leitura'] for x in dl), conteudos=dl), ensure_ascii=False, indent=1), encoding='utf-8')
+    ver = getattr(F, 'dlc_verificacao', {})
+    dl = [dict(indice=c['indice'], content_id=c['content_id'], tamanho=c['tamanho'], romfs_bytes=c['romfs_bytes'],
+               modo=c['modo'], lido_de=c['fonte'] or ('pasta_extraida' if c['indice'] in ver and ver[c['indice']].startswith('extraido') else None),
+               conferencia=ver.get(c['indice'], '')) for c in F.conteudos_dlc()]
+    (SAI / 'dlc_conteudos.json').write_text(json.dumps(dict(contagem=collections.Counter(x['modo'] for x in dl), conteudos=dl), ensure_ascii=False, indent=1), encoding='utf-8')
+    fontes = F.resumo_fontes()
+    fontes['arquivos_inventariados_por_origem'] = dict(collections.Counter(l['origem'].split('/')[0] if not l['origem'].startswith('base') else l['origem'] for l in linhas))
+    (SAI / 'fontes.json').write_text(json.dumps(fontes, ensure_ascii=False, indent=1), encoding='utf-8')
+    for a in fontes['avisos']: print('aviso:', a)
+    if fontes['ausentes']: print('fontes ausentes (não analisadas):', ', '.join(fontes['ausentes']))
+    if fontes.get('dlc', {}).get('indisponiveis'): print('conteúdos da DLC indisponíveis:', len(fontes['dlc']['indisponiveis']))
     print(len(linhas), 'arquivos;', sum(1 for l in linhas if l['utf8_trechos']), 'com UTF-8 japonês;',
           sum(1 for l in linhas if l['utf16_trechos']), 'com UTF-16;', sum(1 for l in linhas if l['sjis_indicios']), 'com indício SJIS')
 

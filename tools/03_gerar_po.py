@@ -4,15 +4,30 @@ Um .pot por arquivo do jogo: msgctxt = chave (ID do TCRC, índice do pool, etc.)
 msgstr vazio. Comentários (#.) trazem origem, deslocamento, rótulo de script, IDs que compartilham o mesmo texto e
 o que mais o leitor achou. Convenções iguais às da Metal Dreamers: NUL dentro do texto = "{END TEXTBOX}\\n";
 texto vazio = "<!empty>".
-Saída: saida/locale/ja_JP/<origem>/<caminho>.pot  (+ indice.tsv)
-Uso: python -X utf8 -B 03_gerar_po.py
+Por padrão só entra o que é tarefa de tradução: ficam de fora os candidatos da varredura (ruído binário), os
+literais de script (.nut: rótulos e depuração), as listas internas de desenvolvimento e as linhas da BASE que a
+Update 1.1 substitui (a 1.1 tem a sua própria entrada, com a mesma chave). Esses vão para o catálogo técnico
+separado (`--tecnico`), para investigação.
+Textos compartilhados: um mesmo texto apontado por vários IDs vira uma entrada por ID (msgctxt = ID) com o comentário
+`mesmo_texto_que`; traduzir os IDs de forma diferente é permitido (o montador separa o grupo).
+Saída: saida/locale/ja_JP/<origem>/<caminho>.pot (+ locale/indice.tsv)
+       com --tecnico: saida/locale_tecnico/ja_JP/... (+ locale_tecnico/indice.tsv)
+Uso: python -X utf8 -B 03_gerar_po.py [--tecnico]
 """
-import csv, json, sys, collections
+import csv, json, shutil, sys, collections
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1] / 'saida'
 ENT = RAIZ / 'textos_jp/todos.tsv'
-SAI = RAIZ / 'locale/ja_JP'
+TECNICO = '--tecnico' in sys.argv
+LOCALE = 'locale_tecnico' if TECNICO else 'locale'
+SAI = RAIZ / LOCALE / 'ja_JP'
+NAO_TRADUZIVEL = {'varredura_candidatos', 'scripts_nut', 'listas_internas'}
+
+
+def tarefa(l) -> bool:
+    """A linha é tarefa de tradução comum?"""
+    return l['categoria'] not in NAO_TRADUZIVEL and l['vale_no_jogo'] == 'sim'
 CATS = ['dialogos', 'nomes_falantes', 'tabelas_nam', 'descricoes_set', 'menu_interface', 'creditos', 'nomes_npc', 'manual_eletronico', 'executavel',
         'smdh_titulo', 'dlc_catalogo', 'dlc_nomes', 'scripts_nut', 'listas_internas', 'varredura_candidatos']
 csv.field_size_limit(1 << 30)
@@ -44,7 +59,10 @@ def main():
     grupos = collections.defaultdict(list)
     with ENT.open(encoding='utf-8') as f:
         for l in csv.DictReader(f, delimiter='\t'):
-            grupos[(l['origem'], l['arquivo'])].append(l)
+            if tarefa(l) != TECNICO:
+                grupos[(l['origem'], l['arquivo'])].append(l)
+    if SAI.exists():   # sempre regerado: nada de .pot velho de uma execução anterior
+        shutil.rmtree(SAI)
     indice = []
     for (origem, arq), linhas in sorted(grupos.items()):
         destino = SAI / origem / (arq.replace('exefs/', 'exefs_') + '.pot')
@@ -68,8 +86,8 @@ def main():
         destino.write_text('\n'.join(cab + corpo), encoding='utf-8')
         indice.append(dict(origem=origem, arquivo=arq, pot=destino.relative_to(RAIZ).as_posix(), entradas=len(linhas),
                            categorias=','.join(sorted({l['categoria'] for l in linhas}))))
-    with (RAIZ / 'locale/indice.tsv').open('w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, fieldnames=list(indice[0]), delimiter='\t', lineterminator='\n')
+    with (RAIZ / LOCALE / 'indice.tsv').open('w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=['origem', 'arquivo', 'pot', 'entradas', 'categorias'], delimiter='\t', lineterminator='\n')
         w.writeheader(); w.writerows(indice)
     print(len(indice), 'arquivos .pot;', sum(i['entradas'] for i in indice), 'entradas')
 

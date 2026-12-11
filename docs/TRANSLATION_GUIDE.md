@@ -72,35 +72,35 @@ Rules that matter (details in [CONTROL_CODES.md](CONTROL_CODES.md)):
 
 ## 4. Fonts
 
-The fonts contain only the glyphs the Japanese game needs (kana, kanji, ASCII). Add the accented letters (or your script) to `font_main`, `font_main14`, `font_dmenu`, `font_wtd` and `sr` (`.bcfnt`), including their CMAP entries. Without this, accented letters show as blanks.
+The fonts contain only the glyphs the Japanese game needs (kana, kanji, ASCII): **no accented letters**. Add the accented letters (or your script) to `font_main`, `font_main14`, `font_dmenu`, `font_wtd` and `sr` (`.bcfnt`), with their CWDH and CMAP entries. Without this, accented letters show as blanks. Facts and a proven method: [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md).
 
 ## 5. Rebuild the files
 
-| Format | How to write it back |
-|---|---|
-| `.msg` | Rewrite `TEXT`, recompute the `TCRC` offsets. IDs never change. |
-| `.nam` with `.arr` | Rebuild the pool and update the address field of each `.arr` record. `itemlist` uses 16-bit addresses: the pool must stay ≤ 65,535 bytes. |
-| `.nam` without `.arr` | Keep the order of entries. If the code addresses them by index only, the pool can grow; test. |
-| `.set` | Rebuild the text area and the absolute address table. |
-| `menu.text.txt` | Keep the 360 byte addresses, or rebuild the pool and fix `menu.dat`. |
-| `name_npc.arr` | Rewrite the pool and the address field; keep the CRC32 column untouched. |
-| `.code` | Put new strings in free space and redirect each pointer (`0x100000 + offset`). Ship as an IPS for `code.bin`. Patch the **Update 1.1** `.code` if the update is installed. |
-| `Manual.bcma` | Edit the `txt1` sections within each box capacity, recompress LZ10, rebuild the `darc`. |
+`tools/mm4.py` does it for every text format, and refuses to write anything if a single check fails:
 
-Ship the files with LayeredFS (`luma/titles/00040000000AFD00/romfs/…` plus `code.ips`) — no need to rebuild the ROM.
+```powershell
+python -X utf8 -B tools/mm4.py validate locale\pt_BR\                        # keys, provenance, control codes, sizes
+python -X utf8 -B tools/mm4.py build locale\pt_BR\ --out=build_001           # LayeredFS for BASE and UPDATE_1_1
+```
+
+What it does to each format, and the limits that remain (`itemlist.nam` near its 64 KiB reach, `menu.text.txt` in place
+only, executable strings that cannot move): [REINSERTION.md](REINSERTION.md). Ship the files with LayeredFS: Azahar/Citra
+`load/mods/00040000000AFD00/`, or Luma3DS `luma/titles/00040000000AFD00/` (`romfs/` plus `code.ips` at the root).
+There is no need to rebuild the ROM. Build and ship **both variants**: most players install Update 1.1.
 
 ## 6. Check what is still Japanese
 
-After building, export your translation with the **same tools** and list every leftover:
+After building, export your build with the **same tools** and list every leftover:
 
 ```powershell
-# a folder with the built game: <name>.3ds + update/00000000.app + dlc/content/00000000/<index>.app (as installed by the emulator)
-python -X utf8 -B tools/02_exportar_textos.py D:\path\my_build textos_mybuild
+# a folder with the built game: one .3ds + update/ and dlc/ folders with the TMD and .app files (as an emulator installs them)
+python -X utf8 -B tools/02_exportar_textos.py --montagem=D:\path\my_build --saida=textos_mybuild
 python -X utf8 -B tools/08_residuos_traducao.py textos_mybuild                 # every entry that still has kana/kanji, classified
 python -X utf8 -B tools/09_comparar_volumes.py textos_mybuild "My language"   # volume per category + SVG charts
 ```
 
-`08` sorts leftovers into **visible**, **probably visible** and **internal** (test, debug, spare entries), with the reason for each. For executable strings, also check that the code still references them (see [FILE_FORMATS.md §7](FILE_FORMATS.md#7-executable-exefscode-ler_executavel)); a string that was moved leaves an unused Japanese copy behind.
+`08` puts each leftover in one of 7 classes, with the reason ([LEFTOVERS.md](LEFTOVERS.md)). For executable strings it
+uses both absolute pointers and PC-relative addresses. A string with no known reference is **not** proven unused.
 
 ## 7. Lessons from the Brazilian Portuguese translation
 

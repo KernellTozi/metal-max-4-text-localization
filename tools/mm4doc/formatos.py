@@ -263,12 +263,24 @@ def _jp_comum(c: str) -> bool:
 
 def ler_executavel(b: bytes):
     """Strings UTF-8 com japonês dentro do .code descomprimido (literais embutidos no programa).
-    Só conta string C inteira (NUL antes e depois), toda representável em JIS; com um só caractere japonês,
-    ele precisa ser kana ou kanji comum (o resto é ruído de instruções)."""
+    Conta string C inteira: termina num NUL e começa logo após um NUL ou, quando vem colada no fim de uma função
+    (pool de literais do ARM, sem NUL antes), num endereço alinhado em 4 bytes. Precisa ser toda representável em JIS;
+    com um só caractere japonês, ele precisa ser kana ou kanji comum (o resto é ruído de instruções).
+    extra.inicio: 'apos_nul' ou 'alinhado_apos_codigo' (este segundo caso faltava até a versão 1.0 da documentação)."""
     out = []
     for o, t in V.trechos_utf8(b, minimo_jp=1):
-        if not _string_c(b, o, t):
+        fim = o + len(t.encode('utf-8'))
+        if not (fim < len(b) and b[fim] == 0):
             continue
+        inicio = 'apos_nul'
+        if not (o == 0 or b[o - 1] == 0):
+            a = (o + 3) // 4 * 4   # o primeiro endereço alinhado dentro do trecho (o prefixo é lixo ASCII do código)
+            cab = t.encode('utf-8')[:a - o]
+            if a >= fim or any(c >= 0x80 for c in cab):
+                continue
+            t, o, inicio = t[len(cab):], a, 'alinhado_apos_codigo'
+            if not any(V.e_japones(c) for c in t):
+                continue
         try:
             t.encode('cp932')
         except UnicodeEncodeError:
@@ -276,8 +288,40 @@ def ler_executavel(b: bytes):
         jp = [c for c in t if V.e_japones(c)]
         if len(jp) == 1 and not _jp_comum(jp[0]):
             continue
-        out.append(Registro(f'0x{o:06X}', t, o))
+        out.append(Registro(f'0x{o:06X}', t, o, {} if inicio == 'apos_nul' else dict(inicio=inicio)))
     return out
+
+BASE_CODE = 0x100000   # endereço virtual do início do .code no 3DS
+
+
+def tamanho_texto(exheader: bytes) -> int | None:
+    """Tamanho da seção .text (instruções) pelo ExHeader (CodeSetInfo, campo em 0x18); None sem ExHeader."""
+    return struct.unpack_from('<I', exheader, 0x18)[0] if len(exheader) >= 0x40 else None
+
+
+def indice_referencias(b: bytes, base: int = BASE_CODE, fim_texto: int | None = None):
+    """Referências conhecidas a endereços dentro do .code descomprimido:
+    - 'absoluta': palavra de 32 bits alinhada igual ao endereço virtual (ponteiro, pool de literais), em qualquer seção;
+    - 'adr': endereço calculado pelo código relativo ao PC (ARM ADD/SUB Rd, PC, #imm), procurado só na seção .text
+      (`fim_texto`, do ExHeader). O MM4 é código ARM: há 2.800 'BX LR' ARM e 1 Thumb, então ADR Thumb não é procurado
+      (o padrão Thumb aparece ao acaso dentro de strings UTF-8 e só gera falsas referências).
+    Devolve (Counter absoluta, Counter adr). Não achar referência NÃO prova que a string está sem uso: o endereço
+    pode ser calculado de outra forma (base + índice, tabela de deslocamentos, cópia em tempo de execução)."""
+    import collections
+    fim = base + len(b)
+    absol = collections.Counter(v for v in struct.unpack_from(f'<{len(b) // 4}I', b) if base <= v < fim)
+    adr = collections.Counter()
+    n = (fim_texto or len(b)) // 4
+    for i, ins in enumerate(struct.unpack_from(f'<{n}I', b)):
+        op = ins & 0x0FFF0000
+        if op in (0x028F0000, 0x024F0000) and ins >> 28 != 0xF:
+            rot = (ins >> 8) & 0xF; imm8 = ins & 0xFF
+            imm = ((imm8 >> (2 * rot)) | (imm8 << (32 - 2 * rot))) & 0xFFFFFFFF if rot else imm8
+            alvo = base + i * 4 + 8 + (imm if op == 0x028F0000 else -imm)
+            if base <= alvo < fim:
+                adr[alvo] += 1
+    return absol, adr
+
 
 def texto_plausivel(t: str) -> bool:
     """Separa texto japonês real de ruído binário: pelo menos 2 caracteres japoneses, todos os caracteres
@@ -329,6 +373,20 @@ def clyt_caixas(f: bytes):
             off = struct.unpack_from('<I', s, 0x58)[0]
             t = s[off:off + n].decode('utf-16le')
             out.append((nome, cap, t[:-1] if t.endswith('\0') else t))
+        p += sz
+    return out
+
+
+def clyt_intervalos(f: bytes):
+    """[(início, fim)] em bytes, dentro do layout, do texto UTF-16 de cada seção txt1 (para a conferência por posição)."""
+    hs = struct.unpack_from('<H', f, 6)[0]; ns = struct.unpack_from('<I', f, 0x10)[0]
+    p, out = hs, []
+    for _ in range(ns):
+        mg, sz = struct.unpack_from('<4sI', f, p)
+        if mg == b'txt1':
+            _, n = struct.unpack_from('<HH', f, p + 0x4C)
+            off = struct.unpack_from('<I', f, p + 0x58)[0]
+            out.append((p + off, p + off + n))
         p += sz
     return out
 
