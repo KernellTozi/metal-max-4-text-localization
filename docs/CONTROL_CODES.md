@@ -80,5 +80,5 @@ Japanese word order often puts the substitution before the particle (`$_Nの　�
 
 1. Never translate or respell a code. Exceptions — arguments that are displayed: the options of `$WSA`/`$WSB` and the words of `$?s`/`$?m`. The arguments of `$!?()`/`$!!()` are **keys**, not display text.
 2. Keep the number of `\0` (pages) in each group.
-3. In the dialogue window, 99% of the original pages have at most 3 lines of up to 17 full-width characters ([`data/medidas.json`](../data/medidas.json)). With a proportional font, measure the real width in game.
+3. In the dialogue window, 99% of the original pages have at most 3 lines of up to 17 full-width characters ([`data/medidas.json`](../data/medidas.json)). With a proportional font, measure the width in pixels with `mm4.py check-width`, and confirm in the game.
 4. Names that enter through codes (`$np0`, `$_I`…) have the length of the real name. Leave room on the line where they appear.

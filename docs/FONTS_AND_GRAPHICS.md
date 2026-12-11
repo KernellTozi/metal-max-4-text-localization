@@ -34,8 +34,9 @@ All five use sheet format 11 (A4, 4-bit alpha, 8×8 Morton-ordered tiles), encod
   sheet cell (the image), a CWDH width entry (left, glyph width, advance) and a CMAP mapping (code point → glyph
   index). The CMAP has ranges with direct, table or scan mapping. Adding a scan entry or a new sheet is the least
   invasive way.
-- Widths are proportional (CWDH), so a line that fits in Japanese by character count may not fit in Latin text. Check
-  in the game: the kit checks bytes, not pixels.
+- Widths are proportional (CWDH), so a line that fits in Japanese by character count may not fit in Latin text.
+  `check-width` measures every line in pixels with the font's own widths and compares it with the original; the size
+  of each window is not known to the kit, so check in the game.
 - `font_wtd` and `sr` only hold the characters the game draws with them. Translating WANTED posters or large
   numerals may need new glyphs there too.
 - A method proven in the Brazilian Portuguese build:

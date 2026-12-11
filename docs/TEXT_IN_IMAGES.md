@@ -37,7 +37,8 @@ The list of textures with text (file, texture, class and the menu screens where 
 - **CGFX:** `TXOB` textures inside `.bcmdl` and `.bctex`.
 - **`map/tex/pack`:** CRC32-of-name index, then offset and size.
 
-To change the text, redraw the texture keeping its dimensions and pixel format.
+To change the text, redraw the texture keeping its dimensions and pixel format (`mm4.py texture-export` /
+`texture-import`; see [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md)).
 
 ## Fonts
 

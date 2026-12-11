@@ -33,8 +33,9 @@ Use the output:
 - `build_001/relatorio.json` lists every file, every redirected reference, every check, and the BASE keys that need
   their own translation for 1.1 (`divergentes`).
 
-Then play, and look at long lines, names and menus. The kit checks bytes and structure, not pixels
-([docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). To find what is still in Japanese:
+Then play, and look at long lines, names and menus. `mm4.py check-width` measures lines in pixels with the font's
+widths, but only the game shows each window's real size ([docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md)). To find
+what is still in Japanese:
 
 ```powershell
 python -X utf8 -B 02_exportar_textos.py --montagem=D:\my_build_folder --saida=textos_traducao

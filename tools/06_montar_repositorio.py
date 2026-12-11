@@ -114,10 +114,69 @@ def arquivos_do_git(raiz):
     return sorted(levaria), sorted(ls('--cached', '-i', '--exclude-standard'))
 
 
+def blobs_do_indice(raiz) -> dict:
+    """{caminho: bytes} de cada arquivo no ÍNDICE do git (o que o próximo commit leva), que pode ser diferente do
+    disco: conteúdo preparado com git add e depois mudado ou apagado só na cópia local."""
+    import subprocess
+    r = subprocess.run(['git', '-C', str(raiz), '-c', 'core.quotepath=off', 'ls-files', '-s', '-z'],
+                       capture_output=True, check=True)
+    entradas = []
+    for x in r.stdout.decode('utf-8').split('\0'):
+        if x:
+            info, caminho = x.split('\t', 1)
+            modo, sha, _estagio = info.split()
+            if modo != '160000':          # submódulo não tem conteúdo aqui
+                entradas.append((caminho, sha))
+    if not entradas:
+        return {}
+    r = subprocess.run(['git', '-C', str(raiz), 'cat-file', '--batch'], capture_output=True, check=True,
+                       input=''.join(f'{sha}\n' for _, sha in entradas).encode())
+    out, pos = {}, 0
+    for caminho, _sha in entradas:
+        fim = r.stdout.index(b'\n', pos)
+        tam = int(r.stdout[pos:fim].split()[2])
+        out[caminho] = r.stdout[fim + 1:fim + 1 + tam]
+        pos = fim + 1 + tam + 1
+    return out
+
+
+def conferir_conteudo(rel: str, ext: str, dados: bytes, onde: str = '') -> list[str]:
+    """Problemas no CONTEÚDO de um arquivo (texto do jogo, caminhos locais, e-mails, termos privados, tamanho)."""
+    erros, rot = [], f'{rel}{onde}'
+    if len(dados) > LIMITE_BYTES:
+        erros.append(f'{rot}: {len(dados) >> 20} MB (limite {LIMITE_BYTES >> 20} MB)')
+    try:
+        t = dados.decode('utf-8')
+    except UnicodeDecodeError:
+        return erros + [f'{rot}: binário']
+    trechos = JP.findall(t)
+    n_jp = sum(len(x) for x in trechos)
+    lim = next((v for k, v in JP_POR_ARQUIVO.items() if rel.startswith(k)), 0)
+    if n_jp > lim:
+        erros.append(f'{rot}: {n_jp} caracteres japoneses (limite {lim}): parece corpus do jogo')
+    longos = [x for x in trechos if len(x) > JP_TRECHO_MAX]
+    if longos:
+        erros.append(f'{rot}: trecho japonês com {len(longos[0])} caracteres (máximo {JP_TRECHO_MAX})')
+    for m in LOCAL.finditer(t):
+        erros.append(f'{rot}: caminho local {m.group()!r}')
+    for m in EMAIL.finditer(t):
+        if not m.group().endswith(('users.noreply.github.com', 'noreply@anthropic.com', '@example.com')):
+            erros.append(f'{rot}: e-mail {m.group()!r}')
+    for w in PROIBIDOS:
+        if w in t:
+            erros.append(f'{rot}: termo privado {w!r}')
+    if rel.startswith('data/') and ext == '.tsv':
+        cab = t.split('\n', 1)[0].replace('\r', '').split('\t')
+        if 'texto' in cab or 'traducao' in cab or 'msgstr' in cab:
+            erros.append(f'{rot}: coluna de texto do jogo/tradução')
+    return erros
+
+
 def auditar(raiz=None) -> list[str]:
     """Problemas que impedem a publicação (lista vazia = pode publicar). Num clone, olha o que o git levaria
     (rastreados, preparados e não rastreados fora do .gitignore) e acusa arquivos rastreados que o .gitignore cita;
-    fora de um clone, simula o .gitignore. Confere também que o .gitignore bloqueia cada extensão proibida e as pastas
+    o conteúdo é conferido no disco E no índice do git (os bytes que o próximo commit leva), inclusive de arquivos
+    preparados e apagados do disco. Fora de um clone, simula o .gitignore. Confere também que o .gitignore bloqueia cada extensão proibida e as pastas
     de saída. Não apaga nem tira nada do git: só lista."""
     raiz = Path(raiz or PUB)
     erros = []
@@ -131,8 +190,9 @@ def auditar(raiz=None) -> list[str]:
     for d in ('saida', 'romfs', 'exefs', 'build', 'layeredfs'):
         if padroes and not ignorado(f'{d}/a.txt', padroes):
             erros.append(f'.gitignore não bloqueia {d}/')
+    indice = blobs_do_indice(raiz) if do_git is not None else {}
     if do_git is not None:
-        candidatos = [raiz / r for r in do_git if (raiz / r).is_file()]
+        candidatos = [raiz / r for r in do_git if (raiz / r).is_file() or r in indice]
     else:
         candidatos = [f for f in sorted(raiz.rglob('*')) if f.is_file()
                       and '.git' not in f.relative_to(raiz).parts and '__pycache__' not in f.relative_to(raiz).parts
@@ -146,32 +206,12 @@ def auditar(raiz=None) -> list[str]:
         if ext in EXT_PROIBIDA and not (ext in ('.png', '.jpg') and rel.startswith(IMAGENS_OK)):
             erros.append(f'{rel}: tipo de arquivo proibido ({ext})')
             continue
-        if f.stat().st_size > LIMITE_BYTES:
-            erros.append(f'{rel}: {f.stat().st_size >> 20} MB (limite {LIMITE_BYTES >> 20} MB)')
-        try:
-            t = f.read_text(encoding='utf-8')
-        except UnicodeDecodeError:
-            erros.append(f'{rel}: binário'); continue
-        trechos = JP.findall(t)
-        n_jp = sum(len(x) for x in trechos)
-        lim = next((v for k, v in JP_POR_ARQUIVO.items() if rel.startswith(k)), 0)
-        if n_jp > lim:
-            erros.append(f'{rel}: {n_jp} caracteres japoneses (limite {lim}): parece corpus do jogo')
-        longos = [x for x in trechos if len(x) > JP_TRECHO_MAX]
-        if longos:
-            erros.append(f'{rel}: trecho japonês com {len(longos[0])} caracteres (máximo {JP_TRECHO_MAX})')
-        for m in LOCAL.finditer(t):
-            erros.append(f'{rel}: caminho local {m.group()!r}')
-        for m in EMAIL.finditer(t):
-            if not m.group().endswith(('users.noreply.github.com', 'noreply@anthropic.com', '@example.com')):
-                erros.append(f'{rel}: e-mail {m.group()!r}')
-        for w in PROIBIDOS:
-            if w in t:
-                erros.append(f'{rel}: termo privado {w!r}')
-        if rel.startswith('data/') and ext == '.tsv':
-            cab = t.split('\n', 1)[0].split('\t')
-            if 'texto' in cab or 'traducao' in cab or 'msgstr' in cab:
-                erros.append(f'{rel}: coluna de texto do jogo/tradução')
+        disco = f.read_bytes() if f.is_file() else None
+        if disco is not None:
+            erros += conferir_conteudo(rel, ext, disco)
+        if rel in indice and indice[rel] != disco:
+            onde = ' (no índice do git; apagado do disco)' if disco is None else ' (no índice do git, diferente do disco)'
+            erros += conferir_conteudo(rel, ext, indice[rel], onde)
     for obrig in ('README.md', '.gitignore'):
         if not (raiz / obrig).exists():
             erros.append(f'{obrig} ausente')

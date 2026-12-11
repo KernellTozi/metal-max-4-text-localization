@@ -4,7 +4,7 @@
 
 ```powershell
 python -X utf8 -B tools/testes/teste_kit.py                # 13 tests: formats, codes, executable, IPS
-python -X utf8 -B tools/testes/teste_consolidacao.py       # 16 tests: one or more per fix of 2.1.0
+python -X utf8 -B tools/testes/teste_consolidacao.py       # 17 tests: one or more per fix of 2.1.0 and 2.1.1
 python -X utf8 -B tools/testes/teste_fontes_texturas.py    # 13 tests: fonts, widths, textures, commands
 python -X utf8 -B tools/testes/teste_patches.py            # 6 tests: BPS and VCDIFF with separate decoders
 python -X utf8 -B tools/testes/teste_repositorio.py        # 3 tests: links, MODULES.md examples, publication audit
@@ -28,7 +28,8 @@ Python 3.11 and 3.13; the Linux job also applies every VCDIFF patch with `xdelta
 - variants: automatic, explicit, unknown, update asked for but not given;
 - executable: a pointer inside another changed region or inside referenced text, protected u16 fields, every byte
   outside the changed areas compared;
-- publication audit: files tracked by git despite `.gitignore`, upper-case extensions, keys and credentials.
+- publication audit: files tracked by git despite `.gitignore`, upper-case extensions, keys and credentials;
+  content staged in the git index but changed or deleted on disk (2.1.1).
 
 The older list (formats and containers in `teste_kit.py`):
 

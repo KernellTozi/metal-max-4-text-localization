@@ -74,7 +74,8 @@ except T.ErroMontagem as e:
 
 `montar_pool` also handles longer texts in `.nam` pools: it reuses space freed by shorter texts, appends, and
 returns the reference fields (from `.arr` files and executable tables) that must point to the new place. Limits:
-16-bit reach of the reference fields; references nobody found keep showing the old text (never a crash).
+16-bit reach of the reference fields; a reference nobody found keeps pointing at the original string, which stays
+in the pool, so it most likely shows the old text (lower risk, not a proof).
 
 ## Executable strings: `mm4kit/exe.py`
 

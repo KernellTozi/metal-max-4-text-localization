@@ -183,7 +183,7 @@ def montar_pool(b: bytes, edits: dict[int, str], referencias: list[tuple[str, in
     1. Tradução que cabe: no lugar, completada com NUL (o início de todas as outras strings não muda).
     2. Maior: vai para um buraco deixado pelas que encolheram (o menor que servir) ou para o fim do pool, e as
        referências conhecidas são redirecionadas. A string original FICA onde estava: uma referência que não foi achada
-       continua mostrando o texto antigo, sem quebrar nada.
+       continua apontando para ela e provavelmente mostra o texto antigo (reduz o risco; não é prova).
     Cada referência é conferida pelo seu tipo: u16 só alcança até 0xFFFF (por isso os buracos abaixo de 64 KiB são
     preferidos para strings com referência u16). `limite` é ignorado (mantido por compatibilidade)."""
     ent = pool(b)

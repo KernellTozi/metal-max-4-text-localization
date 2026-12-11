@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.1 — 2026-12-11 — corrections after review
+
+A short corrective release; no new features. It closes the intensive development phase of this repository.
+
+### Fixed
+- **Publication audit and the git index** (`tools/06_montar_repositorio.py`): the list of files came from git, but
+  their content was read from the working folder only. A file staged with forbidden content (Japanese text, a local
+  path) and then cleaned only on disk passed the audit, and so did a staged file deleted from disk; the next commit
+  would have published the staged bytes. The audit now also checks the bytes stored in the git index, and reports
+  them as `(no índice do git…)`. Regression test: `e10_auditoria_le_o_indice_do_git`.
+- **Docs**: [KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md), [REINSERTION.md](docs/REINSERTION.md) and
+  [MODULES.md](docs/MODULES.md) no longer promise that a missed `.nam` reference can never crash the game: keeping
+  the original strings in the pool lowers the risk, and gameplay is the check. Executable strings with a reference
+  to their middle are described as the writer treats them: any change is refused. The pixel-width notes in
+  QUICKSTART, FONTS_AND_GRAPHICS and CONTROL_CODES now point to `check-width`, and REINSERTION says that it also
+  fails on characters the font lacks.
+
 ## 2.1.0 — 2026-12-11 — audit fixes, fonts, textures, patches, CI
 
 This version follows an external audit of 2.0.1. Each point was confirmed in the code with a test that failed before

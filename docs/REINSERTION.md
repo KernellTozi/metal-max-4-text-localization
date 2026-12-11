@@ -134,8 +134,9 @@ into a `.nam` pool (skills, system messages, battle messages, titles…). They a
 - the table must match **only one** pool.
 
 The same tables appear in BASE and in 1.1, about 0x1004 bytes later, which is independent evidence that they are real.
-Each table used is listed in `relatorio.json`. If a reference is missed, nothing breaks: the original string stays where
-it was (texts are only appended), so that one place would still show the old text. Look for it in gameplay.
+Each table used is listed in `relatorio.json`. If a reference is missed, it keeps pointing at the original string,
+which stays where it was (texts are only appended), so that place most likely still shows the old text. This lowers
+the risk but is not a proof: check those screens in gameplay.
 
 ## 5. BASE, Update 1.1 and DLC
 
@@ -173,7 +174,8 @@ it was (texts are only appended), so that one place would still show the old tex
 
 - Fonts: `mm4.py font-info`, `font-add` (new glyphs from your PNGs, in new sheets) — [FONTS_AND_GRAPHICS.md](FONTS_AND_GRAPHICS.md).
 - Width in pixels: `mm4.py check-width <font> <translations> [--max=N]` measures each line with the font's CWDH
-  widths; it warns when a line is wider than the widest line of the original and fails over `--max`.
+  widths; it warns when a line is wider than the widest line of the original, and fails (exit code 1) over `--max` or
+  when a character has no glyph in that font.
 - Textures: `mm4.py texture-export` / `texture-import` (F3XT, BCLIM, CGFX; same size and format; no ETC1 encoder).
 - Patches per file: `mm4.py patch-make` / `patch-apply` (BPS, VCDIFF), besides `exefs/code.ips`.
 

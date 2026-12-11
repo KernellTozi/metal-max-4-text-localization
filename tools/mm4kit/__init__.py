@@ -5,4 +5,4 @@ ips, patch (BPS/VCDIFF), exe (strings do executável), manual (darc/CLYT), pack 
 rom (cartucho), fonte (BCFNT), textura (F3XT/BCLIM/CGFX), pica (formatos de textura), png, traducao (PO/TSV e
 proveniência), montar (variantes BASE/1.1, LayeredFS, relatório).
 """
-VERSION = '2.1.0'
+VERSION = '2.1.1'

@@ -484,6 +484,37 @@ def e10_auditoria_segue_o_git():
         assert not any('saida/a.txt' in e for e in erros), erros
 
 
+@teste
+def e10_auditoria_le_o_indice_do_git():
+    """O que vai para o commit são os bytes do ÍNDICE, não os do disco: preparar conteúdo proibido e depois limpar só a
+    cópia local não pode passar; nem um arquivo preparado e apagado do disco."""
+    if not shutil.which('git'):
+        print('       (git ausente: pulado)'); return
+    m = modulo_06()
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        gi = AQUI.parent.parent / 'repositorio' / '.gitignore'
+        (d / '.gitignore').write_text((gi if gi.exists() else AQUI.parent.parent / '.gitignore').read_text(encoding='utf-8'),
+                                      encoding='utf-8')
+        (d / 'README.md').write_text('ok\n', encoding='utf-8')
+        git = ['git', '-C', str(d), '-c', 'user.name=t', '-c', 'user.email=t@example.com']
+        subprocess.run(['git', 'init', '-q', str(d)], check=True)
+        subprocess.run(git + ['add', 'README.md', '.gitignore'], check=True)
+        subprocess.run(git + ['commit', '-qm', 'x'], check=True)
+        assert m.auditar(d) == [], m.auditar(d)
+        proibido = 'texto ' + 'あいうえおかきくけこ' * 8 + '\nC:\\Users\\fulano\\jogo\n'
+        (d / 'notas.md').write_text(proibido, encoding='utf-8')
+        (d / 'apagado.md').write_text(proibido, encoding='utf-8')
+        subprocess.run(git + ['add', 'notas.md', 'apagado.md'], check=True)
+        (d / 'notas.md').write_text('limpo\n', encoding='utf-8')   # só o disco foi limpo; o índice não
+        (d / 'apagado.md').unlink()                                # preparado e apagado do disco
+        erros = m.auditar(d)
+        assert any('notas.md' in e and 'índice' in e for e in erros), erros
+        assert any('apagado.md' in e and 'índice' in e for e in erros), erros
+        subprocess.run(git + ['add', '-A'], check=True)            # índice atualizado com o disco limpo
+        assert m.auditar(d) == [], m.auditar(d)
+
+
 def main():
     falhas = 0
     for t in TESTES:
